@@ -23,6 +23,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Pretendard,-a
 h2{font-size:30px;line-height:1.25;letter-spacing:-.03em;margin:0 0 14px;font-weight:800}
 section{padding:88px 0 0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(assets/campus2.jpg?v=1) center/cover;opacity:.13;filter:grayscale(.3)}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
 .rv.on{opacity:1;transform:none}
 </style>
@@ -70,9 +71,6 @@ section{padding:88px 0 0}
 </div></section>
 
 <style>
-.band{margin:88px 0 0;padding:0}
-.band img{display:block;width:100%;height:clamp(220px,58vw,360px);object-fit:cover}
-#info{padding-top:56px}
 .letter{font-size:17px;line-height:1.85;margin:0}
 .info{margin:34px 0 0;display:grid;gap:0;border-top:1px solid var(--line)}
 .info div{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
@@ -87,7 +85,6 @@ section{padding:88px 0 0}
 .gift{margin-top:18px;padding:18px 20px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:15px}
 .gift b{color:var(--ink)}
 </style>
-<figure class="band rv"><img src="assets/campus2.jpg?v=1" alt="성균관대학교 캠퍼스" loading="lazy"></figure>
 <section id="info"><div class="wrap">
   <p class="eyebrow rv">초대의 글</p>
   <h2 class="rv">감사의 마음을 모아<br>자리를 마련했습니다</h2>
