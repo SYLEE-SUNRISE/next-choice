@@ -4,90 +4,147 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Next CHOIce · 최혁렬 교수님 은퇴기념식</title>
-<!-- 카톡 링크 미리보기 -->
 <meta property="og:title" content="The Next CHOIce · 최혁렬 교수님 은퇴기념식">
-<meta property="og:description" content="2027년 1월 16일(토) 17:00 호텔 삼정 · 참석 여부와 교수님께 한마디를 남겨 주세요">
+<meta property="og:description" content="2027년 1월 16일(토) 오후 5시, 호텔 삼정 · 참석 여부와 교수님께 한마디를 남겨 주세요">
 <meta property="og:image" content="https://sylee-sunrise.github.io/next-choice/poster.jpg">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,700&display=swap">
 <style>
-:root{--bg:#e6e7ea;--card:#fff;--ink:#16181d;--sub:#5d6270;--blue:#1d3fd8;--line:#d3d5db}
+:root{--bg:#0c0d10;--ink:#f3f2ef;--sub:#9b9ea6;--red:#e5212f;--card:#16181d;--line:#2a2d34}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%}
-main{max-width:560px;margin:0 auto;padding:0 0 48px}
-section{background:var(--card);margin:12px 12px 0;border-radius:18px;padding:28px 22px}
-h2{font-size:22px;line-height:1.3;margin:0 0 6px;letter-spacing:-.02em}
-h2 b{color:var(--blue)}
-.lead{color:var(--sub);margin:0 0 20px;font-size:15px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
+.serif{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500}
+.red{color:var(--red)}
+.wrap{max-width:560px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:13px;font-weight:600;color:var(--sub);letter-spacing:.04em;margin:0 0 14px}
+h2{font-size:30px;line-height:1.25;letter-spacing:-.03em;margin:0 0 14px;font-weight:800}
+section{padding:88px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.rv.on{opacity:1;transform:none}
 </style>
 </head>
 <body>
-<main>
 
 <style>
-.poster{display:block;width:100%;height:auto;background:#d9dbe0}
-.poster-ph{aspect-ratio:707/1000;display:grid;place-items:center;color:var(--sub);font-size:14px;background:#d9dbe0}
-.hero{padding:30px 22px 26px;text-align:center;background:var(--card);margin:0}
-.hero .slogan{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:0}
-.hero .slogan span{color:var(--blue)}
-.hero h1{font-size:22px;margin:10px 0 14px;letter-spacing:-.02em}
-.hero p{margin:0;color:var(--sub);font-size:15px}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;padding:0}
+.hero::before{content:"";position:absolute;left:50%;bottom:-12%;width:140vw;max-width:900px;aspect-ratio:1;transform:translateX(-50%);background:radial-gradient(circle,rgba(229,33,47,.55) 0%,rgba(229,33,47,.18) 35%,transparent 62%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2;padding-top:56px;width:100%}
+.meta{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--sub);border-top:1px solid var(--line);padding-top:12px}
+.title{margin:34px 0 0;line-height:.92}
+.title .serif{display:block;font-size:clamp(40px,11vw,60px);color:var(--ink)}
+.title .big{display:block;font-weight:900;font-size:clamp(84px,25vw,150px);letter-spacing:-.06em;margin-left:-.04em}
+.sub{margin:18px 0 0;font-size:19px;font-weight:700;letter-spacing:-.02em}
+.sub span{display:block;font-size:14px;font-weight:500;color:var(--sub);margin-top:4px}
+.hero img{position:relative;z-index:1;display:block;width:min(128vw,660px);max-width:none;margin:auto 0 0 50%;transform:translateX(-50%);filter:drop-shadow(0 0 40px rgba(0,0,0,.6))}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(transparent,var(--bg));z-index:1}
+.cue{position:absolute;z-index:3;left:50%;bottom:18px;transform:translateX(-50%);font-size:12px;color:var(--sub);text-decoration:none;letter-spacing:.06em}
 </style>
-<div id="posterWrap"><img class="poster" id="poster" src="poster.jpg" alt="최혁렬 교수님 은퇴기념식 포스터" onerror="this.outerHTML='<div class=\'poster-ph\'>포스터 이미지 자리 (poster.jpg)</div>'"></div>
-<div class="hero">
-  <p class="slogan">The Next <span>CHOI</span>ce</p>
-  <h1>최혁렬 교수님 은퇴기념식</h1>
-  <p>교수님의 새로운 선택(next CHOIce)을 응원하며,<br>그 뒤를 이어갈 제자들(next CHOIs)이 한자리에 모입니다.</p>
-</div>
+<header class="hero">
+  <div class="wrap">
+    <div class="meta"><span>2027. 1. 16 SAT</span><span>HOTEL SAMJUNG</span></div>
+    <h1 class="title"><span class="serif">The Next</span><span class="big"><span class="red">CHOI</span>ce</span></h1>
+    <p class="sub">최혁렬 교수님 은퇴기념식<span>성균관대학교 최혁렬 교수님 연구실 제자 일동</span></p>
+  </div>
+  <img src="assets/prof.png" alt="최혁렬 교수님">
+  <a class="cue" href="#meaning">아래로 ↓</a>
+</header>
 
 <style>
-.info{display:grid;gap:14px;margin:0;padding:0;list-style:none}
-.info li{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:baseline}
-.info dt,.info .k{font-size:14px;color:var(--sub)}
-.info .v{font-size:17px;font-weight:600}
-.info .v small{display:block;font-weight:400;font-size:14px;color:var(--sub)}
+.duo{display:grid;gap:34px;margin-top:30px}
+.duo p{margin:0}
+.duo .w{font-size:clamp(40px,11vw,56px);font-weight:900;letter-spacing:-.045em;line-height:1}
+.duo .w .serif{font-weight:500;letter-spacing:0;margin-right:.18em}
+.duo .k{font-size:17px;color:var(--sub);margin-top:10px}
+.duo .k b{color:var(--ink)}
+</style>
+<section id="meaning"><div class="wrap">
+  <p class="eyebrow rv">하나의 이름, 두 개의 의미</p>
+  <div class="duo">
+    <div class="rv"><p class="w"><span class="serif">next</span><span class="red">CHOI</span>ce</p><p class="k"><b>교수님의 새로운 선택</b>을 응원하며</p></div>
+    <div class="rv"><p class="w"><span class="serif">next</span><span class="red">CHOI</span>s</p><p class="k">그 뒤를 이어갈 <b>제자들</b>이 한자리에 모입니다</p></div>
+  </div>
+</div></section>
+
+<style>
+.path{list-style:none;margin:30px 0 0;padding:0;position:relative}
+.path::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--line),var(--line) 70%,var(--red))}
+.path li{position:relative;padding:0 0 34px 38px}
+.path li::before{content:"";position:absolute;left:0;top:8px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid #5a5e68}
+.path .at{font-size:13px;color:var(--sub);font-weight:600}
+.path h3{margin:2px 0 4px;font-size:24px;letter-spacing:-.02em;font-weight:800}
+.path p{margin:0;color:var(--sub);font-size:15px}
+.path li.now::before{border-color:var(--ink)}
+.path li.next{padding-bottom:0}
+.path li.next::before{background:var(--red);border-color:var(--red);box-shadow:0 0 0 6px rgba(229,33,47,.2)}
+.path li.next h3{font-size:30px}
+</style>
+<section id="path"><div class="wrap">
+  <p class="eyebrow rv">교수님이 걸어온 길</p>
+  <h2 class="rv">연구실에서 산업 현장까지,<br>한 걸음씩</h2>
+  <ol class="path">
+    <li class="rv"><span class="at">성균관대학교</span><h3>IRMS Lab</h3><p>Intelligent Robotics &amp; Mechatronics System</p></li>
+    <li class="rv"><span class="at">성균관대학교</span><h3>Robotics Innovatory</h3><p>새 이름으로 이어 온 연구실</p></li>
+    <li class="rv now"><span class="at">그리고 현장으로</span><h3>AIDIN ROBOTICS</h3><p>연구를 제품으로</p></li>
+    <li class="rv next"><span class="at red">2027 —</span><h3><span class="serif" style="font-weight:700">The Next</span> <span class="red">CHOI</span>ce</h3><p>교수님의 다음 선택을 응원합니다</p></li>
+  </ol>
+</div></section>
+
+<style>
+.letter{font-size:17px;line-height:1.85;margin:0}
+.info{margin:34px 0 0;display:grid;gap:0;border-top:1px solid var(--line)}
+.info div{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+.info dt{color:var(--sub);font-size:14px;padding-top:3px}
+.info dd{margin:0;font-size:19px;font-weight:700;letter-spacing:-.01em}
+.info dd small{display:block;font-size:14px;font-weight:400;color:var(--sub);margin-top:2px}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.btn{flex:1 1 140px;display:inline-flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 15px/1 inherit;text-decoration:none;cursor:pointer}
-.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
-.gift{margin-top:20px;padding:16px;border-radius:14px;background:#eef1ff}
-.gift b{color:var(--blue)}
+.btn{flex:1 1 30%;display:inline-flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px/1 inherit;text-decoration:none;cursor:pointer;font-family:inherit}
+.btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff;font-size:16px}
+.gift{margin-top:18px;padding:18px 20px;border-radius:14px;background:linear-gradient(120deg,rgba(229,33,47,.22),rgba(229,33,47,.06));border:1px solid rgba(229,33,47,.35);font-size:15px}
+.gift b{color:#ff5a64}
 </style>
-<section id="info">
-  <h2>행사 안내</h2>
-  <ul class="info">
-    <li><span class="k">일시</span><span class="v">2027년 1월 16일 (토)<small>오후 5시 ~ 9시</small></span></li>
-    <li><span class="k">장소</span><span class="v">호텔 삼정<small>서울 강남구 봉은사로 150 · 9호선 언주역 8번 출구 도보 약 5분</small></span></li>
-  </ul>
-  <div class="btns">
+<section id="info"><div class="wrap">
+  <p class="eyebrow rv">초대의 글</p>
+  <h2 class="rv">감사의 마음을 모아<br>자리를 마련했습니다</h2>
+  <p class="letter rv">오랜 시간 연구실을 이끌어 주시고 제자들의 길을 밝혀 주신 최혁렬 교수님께서 은퇴를 맞이하십니다. 교수님의 새로운 시작을 함께 응원하고, 그 가르침을 이어갈 제자들이 한자리에 모여 감사의 마음을 전하고자 합니다. 바쁘시더라도 꼭 오셔서 자리를 빛내 주세요.</p>
+  <dl class="info rv">
+    <div><dt>일시</dt><dd>2027년 1월 16일 토요일<small>오후 5시 – 9시</small></dd></div>
+    <div><dt>장소</dt><dd>호텔 삼정<small>서울 강남구 봉은사로 150 · 9호선 언주역 8번 출구 도보 약 5분</small></dd></div>
+  </dl>
+  <div class="btns rv">
     <a class="btn" href="https://map.naver.com/p/search/%ED%98%B8%ED%85%94%EC%82%BC%EC%A0%95" target="_blank" rel="noopener">네이버 지도</a>
     <a class="btn" href="https://map.kakao.com/link/search/%ED%98%B8%ED%85%94%EC%82%BC%EC%A0%95" target="_blank" rel="noopener">카카오맵</a>
     <button class="btn" id="copyAddr" type="button">주소 복사</button>
   </div>
-  <div class="gift"><b>참석 혜택</b> · 참석자 대상 경품 추첨이 있습니다. <span id="giftDetail"></span></div>
-</section>
+  <div class="gift rv"><b>참석 혜택</b> · 참석자 대상 경품 추첨이 있습니다. <span id="giftDetail"></span></div>
+</div></section>
 
 <style>
-form{display:grid;gap:16px}
-label{display:grid;gap:6px;font-size:14px;font-weight:600}
+form{display:grid;gap:18px;margin-top:26px}
+label{display:grid;gap:7px;font-size:14px;font-weight:600}
 label .opt{font-weight:400;color:var(--sub)}
-input,textarea,select{width:100%;font:16px/1.4 inherit;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fafafb;color:var(--ink)}
-textarea{min-height:110px;resize:vertical}
-input:focus,textarea:focus,select:focus{outline:2px solid var(--blue);outline-offset:1px;background:#fff}
+input,textarea,select{width:100%;font:16px/1.4 inherit;font-family:inherit;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--red);outline-offset:1px}
+fieldset{border:0;margin:0;padding:0}
+legend{font-size:14px;font-weight:600;padding:0;margin-bottom:7px}
 .seg{display:flex;gap:8px}
+.seg label{flex:1;display:block;position:relative}
 .seg input{position:absolute;opacity:0;width:1px;height:1px}
-.seg label{flex:1;display:block}
-.seg span{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);border-radius:12px;font-weight:600;cursor:pointer;background:#fafafb}
-.seg input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
-.seg input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
-fieldset{border:0;margin:0;padding:0;display:grid;gap:6px}
-legend{font-size:14px;font-weight:600;padding:0;margin-bottom:6px}
-.msg{min-height:1.4em;font-size:14px;margin:0;color:var(--blue);font-weight:600}
-.msg.err{color:#c0362c}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:700;cursor:pointer}
+.seg input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.seg input:focus-visible+span{outline:2px solid var(--red);outline-offset:2px}
+.msg{min-height:1.4em;font-size:14px;margin:0;color:#ff6b74;font-weight:600}
+.lead{color:var(--sub);margin:0}
 </style>
-<section id="rsvp">
-  <h2>참석 여부를 알려 주세요</h2>
-  <p class="lead">원활한 준비를 위해 <b>1월 9일(토)</b>까지 회신 부탁드립니다.</p>
+<section id="rsvp"><div class="wrap">
+  <p class="eyebrow rv">참석 회신</p>
+  <h2 class="rv">함께해 주실 수 있나요?</h2>
+  <p class="lead rv">준비를 위해 <b style="color:var(--ink)">1월 9일(토)</b>까지 알려 주세요.</p>
   <form id="rsvpForm" novalidate>
     <label>성함<input id="r_name" name="name" required autocomplete="name"></label>
     <label>졸업 구분·연도 <span class="opt">예: 박사 2026 / 석사 2015</span><input id="r_grad" name="grad"></label>
@@ -106,23 +163,24 @@ legend{font-size:14px;font-weight:600;padding:0;margin-bottom:6px}
     <button class="btn primary" type="submit">회신 보내기</button>
     <p class="msg" id="rsvpMsg" role="status"></p>
   </form>
-</section>
+</div></section>
 
 <style>
-.board{display:grid;gap:10px;margin-top:22px}
-.note{padding:16px;border-radius:14px;background:#f4f5f7;border:1px solid var(--line)}
-.note p{margin:0 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.board{display:grid;gap:12px;margin-top:30px}
+.note{padding:20px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.note p{margin:0 0 10px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
 .note .by{font-size:13px;color:var(--sub);margin:0}
-.board-h{display:flex;justify-content:space-between;align-items:baseline;margin-top:26px}
-.board-h h3{margin:0;font-size:17px}
+.board-h{display:flex;justify-content:space-between;align-items:baseline;margin-top:44px}
+.board-h h3{margin:0;font-size:18px}
 .board-h span{font-size:13px;color:var(--sub)}
-.sample{font-size:12px;color:var(--sub);margin:6px 0 0}
+.sample{font-size:12px;color:var(--sub);margin:8px 0 0}
 </style>
-<section id="message">
-  <h2>교수님께 <b>한마디</b></h2>
-  <p class="lead">남겨 주신 글은 아래에 함께 보이고, 행사 당일 교수님께 전해 드립니다.</p>
+<section id="message"><div class="wrap">
+  <p class="eyebrow rv">교수님께 한마디</p>
+  <h2 class="rv">전하고 싶은 마음을<br>남겨 주세요</h2>
+  <p class="lead rv">남긴 글은 이 페이지에 함께 보이고, 행사 당일 교수님께 전해 드립니다.</p>
   <form id="noteForm" novalidate>
-    <label>이름 <span class="opt">예: 이승연 (박사 2026)</span><input id="n_name" name="name" required></label>
+    <label>이름 <span class="opt">예: 홍길동 (박사 2015)</span><input id="n_name" name="name" required></label>
     <label>메시지<textarea id="n_text" name="text" maxlength="500" required></textarea></label>
     <button class="btn primary" type="submit">남기기</button>
     <p class="msg" id="noteMsg" role="status"></p>
@@ -130,23 +188,34 @@ legend{font-size:14px;font-weight:600;padding:0;margin-bottom:6px}
   <div class="board-h"><h3>남겨진 마음들</h3><span id="count"></span></div>
   <div class="board" id="board"></div>
   <p class="sample" id="sampleNote" hidden>위 글은 화면 확인용 예시입니다.</p>
-</section>
+</div></section>
 
 <style>
-footer{text-align:center;color:var(--sub);font-size:13px;padding:28px 16px 0}
+footer{margin-top:110px;padding:44px 24px 40px;border-top:1px solid var(--line);text-align:center}
+.end{font-size:clamp(30px,9vw,44px);font-weight:900;letter-spacing:-.045em;line-height:1;margin:0}
+.end .serif{font-weight:500;letter-spacing:0}
+.logos{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:22px 28px;margin:40px auto 0;max-width:520px;opacity:.55}
+.logos img{height:30px;width:auto}
+.logos img.s{height:38px}
+.host{font-size:13px;color:var(--sub);margin:30px 0 0}
 </style>
-<footer>성균관대학교 최혁렬 교수님 연구실 제자 일동<br>문의 · 이승연, 임홍식</footer>
-</main>
+<footer>
+  <p class="end"><span class="serif">The Next</span> <span class="red">CHOI</span>ce</p>
+  <div class="logos">
+    <img class="s" src="assets/logo-skku.png" alt="성균관대학교">
+    <img src="assets/logo-irms.png" alt="IRMS Lab">
+    <img src="assets/logo-ri.png" alt="Robotics Innovatory">
+    <img src="assets/logo-aidin.png" alt="AIDIN ROBOTICS">
+  </div>
+  <p class="host">성균관대학교 최혁렬 교수님 연구실 제자 일동<br>문의 · 이승연, 임홍식</p>
+</footer>
 
 <script>
 {
 /* ===== 설정: 구글폼 연결 후 여기만 채우면 됩니다 ===== */
 const CONFIG = {
-  // 참석 회신용 구글폼: formResponse 주소와 각 질문의 entry 번호
   rsvp: { action: "", fields: { name:"", grad:"", attend:"", with:"", phone:"" } },
-  // 한마디용 구글폼
   note: { action: "", fields: { name:"", text:"" } },
-  // 한마디 응답 시트를 '웹에 게시(CSV)' 한 주소
   notesCsv: "",
   address: "서울 강남구 봉은사로 150 호텔 삼정",
   giftDetail: ""
@@ -156,6 +225,9 @@ const CONFIG = {
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 if (CONFIG.giftDetail) $('giftDetail').textContent = CONFIG.giftDetail;
+
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .15 }) : null;
+document.querySelectorAll('.rv').forEach(el => io ? io.observe(el) : el.classList.add('on'));
 
 $('copyAddr').addEventListener('click', async e => {
   try { await navigator.clipboard.writeText(CONFIG.address); e.target.textContent = '복사됨'; }
@@ -172,16 +244,16 @@ async function send(cfg, values) {
 
 $('rsvpForm').addEventListener('submit', async e => {
   e.preventDefault();
-  const m = $('rsvpMsg'); m.className = 'msg';
+  const m = $('rsvpMsg');
   const v = { name: $('r_name').value.trim(), grad: $('r_grad').value.trim(),
     attend: document.querySelector('input[name=attend]:checked').value,
     with: $('r_with').value, phone: $('r_phone').value.trim() };
-  if (!v.name) { m.className = 'msg err'; m.textContent = '성함을 입력해 주세요.'; return; }
+  if (!v.name) { m.textContent = '성함을 입력해 주세요.'; return; }
   try {
     const r = await send(CONFIG.rsvp, v);
     m.textContent = r === 'demo' ? '(미리보기) 아직 응답 저장소가 연결되지 않았습니다.' : `${v.name}님, 회신 감사합니다!`;
     if (r === 'ok') e.target.reset();
-  } catch { m.className = 'msg err'; m.textContent = '전송에 실패했습니다. 잠시 후 다시 시도해 주세요.'; }
+  } catch { m.textContent = '전송에 실패했습니다. 잠시 후 다시 시도해 주세요.'; }
 });
 
 const SAMPLE = [
@@ -211,7 +283,6 @@ async function loadNotes() {
   if (!CONFIG.notesCsv) { render(SAMPLE, true); return; }
   try {
     const t = await (await fetch(CONFIG.notesCsv + (CONFIG.notesCsv.includes('?') ? '&' : '?') + 't=' + Date.now())).text();
-    // 시트 열 순서: 타임스탬프, 이름, 메시지
     notes = parseCsv(t).slice(1).filter(r => r[2]).map(r => ({ name: r[1], text: r[2] })).reverse();
     render(notes, false);
   } catch { render([], false); }
@@ -220,15 +291,15 @@ loadNotes();
 
 $('noteForm').addEventListener('submit', async e => {
   e.preventDefault();
-  const m = $('noteMsg'); m.className = 'msg';
+  const m = $('noteMsg');
   const v = { name: $('n_name').value.trim(), text: $('n_text').value.trim() };
-  if (!v.name || !v.text) { m.className = 'msg err'; m.textContent = '이름과 메시지를 입력해 주세요.'; return; }
+  if (!v.name || !v.text) { m.textContent = '이름과 메시지를 입력해 주세요.'; return; }
   try {
     const r = await send(CONFIG.note, v);
     if (r === 'demo') { m.textContent = '(미리보기) 아직 응답 저장소가 연결되지 않았습니다.'; return; }
     m.textContent = '소중한 마음 감사합니다!';
     notes.unshift(v); render(notes, false); e.target.reset();
-  } catch { m.className = 'msg err'; m.textContent = '전송에 실패했습니다. 잠시 후 다시 시도해 주세요.'; }
+  } catch { m.textContent = '전송에 실패했습니다. 잠시 후 다시 시도해 주세요.'; }
 });
 }
 </script>
