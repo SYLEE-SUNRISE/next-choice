@@ -103,6 +103,7 @@ section{padding:88px 0 0}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .btn{flex:1 1 30%;display:inline-flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px/1 inherit;text-decoration:none;cursor:pointer;font-family:inherit}
 .btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.btn:disabled{opacity:.5}
 .btn.primary{background:var(--ink);border-color:var(--ink);color:#fff;font-size:16px}
 .gift{margin-top:18px;padding:18px 20px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:15px}
 .gift b{color:var(--ink)}
@@ -214,9 +215,8 @@ footer{margin-top:110px;padding:44px 24px 40px;border-top:1px solid var(--line);
 {
 /* ===== 설정: 구글폼 연결 후 여기만 채우면 됩니다 ===== */
 const CONFIG = {
-  rsvp: { action: "", fields: { name:"", grad:"", attend:"", with:"", phone:"" } },
-  note: { action: "", fields: { name:"", text:"" } },
-  notesCsv: "",
+  // 구글 Apps Script 웹 앱 주소 (https://script.google.com/macros/s/.../exec)
+  api: "",
   address: "서울 강남구 봉은사로 150 호텔 삼정",
   giftDetail: ""
 };
@@ -234,11 +234,9 @@ $('copyAddr').addEventListener('click', async e => {
   catch { e.target.textContent = CONFIG.address; }
 });
 
-async function send(cfg, values) {
-  if (!cfg.action) return 'demo';
-  const body = new URLSearchParams();
-  for (const [k, entry] of Object.entries(cfg.fields)) if (entry) body.append(entry, values[k] ?? '');
-  await fetch(cfg.action, { method: 'POST', mode: 'no-cors', body });
+async function send(type, values) {
+  if (!CONFIG.api) return 'demo';
+  await fetch(CONFIG.api, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type, ...values }) });
   return 'ok';
 }
 
@@ -249,11 +247,13 @@ $('rsvpForm').addEventListener('submit', async e => {
     attend: document.querySelector('input[name=attend]:checked').value,
     with: $('r_with').value, phone: $('r_phone').value.trim() };
   if (!v.name) { m.textContent = '성함을 입력해 주세요.'; return; }
+  const btn = e.target.querySelector('button[type=submit]'); btn.disabled = true; m.textContent = '보내는 중…';
   try {
-    const r = await send(CONFIG.rsvp, v);
+    const r = await send('rsvp', v);
     m.textContent = r === 'demo' ? '(미리보기) 아직 응답 저장소가 연결되지 않았습니다.' : `${v.name}님, 회신 감사합니다!`;
     if (r === 'ok') e.target.reset();
   } catch { m.textContent = '전송에 실패했습니다. 잠시 후 다시 시도해 주세요.'; }
+  btn.disabled = false;
 });
 
 const SAMPLE = [
@@ -266,26 +266,14 @@ function render(list, sample) {
   $('count').textContent = sample ? '' : `${list.length}개`;
   $('sampleNote').hidden = !sample;
 }
-function parseCsv(t) {
-  const rows = []; let row = [], f = '', q = false;
-  for (let i = 0; i < t.length; i++) {
-    const c = t[i];
-    if (q) { if (c === '"') { if (t[i+1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
-    else if (c === '"') q = true;
-    else if (c === ',') { row.push(f); f = ''; }
-    else if (c === '\n') { row.push(f); rows.push(row); row = []; f = ''; }
-    else if (c !== '\r') f += c;
-  }
-  if (f || row.length) { row.push(f); rows.push(row); }
-  return rows;
-}
 async function loadNotes() {
-  if (!CONFIG.notesCsv) { render(SAMPLE, true); return; }
+  if (!CONFIG.api) { render(SAMPLE, true); return; }
+  $('count').textContent = '불러오는 중…';
   try {
-    const t = await (await fetch(CONFIG.notesCsv + (CONFIG.notesCsv.includes('?') ? '&' : '?') + 't=' + Date.now())).text();
-    notes = parseCsv(t).slice(1).filter(r => r[2]).map(r => ({ name: r[1], text: r[2] })).reverse();
+    const d = await (await fetch(CONFIG.api + '?t=' + Date.now())).json();
+    notes = Array.isArray(d.notes) ? d.notes : [];
     render(notes, false);
-  } catch { render([], false); }
+  } catch { $('count').textContent = ''; render([], false); }
 }
 loadNotes();
 
@@ -294,12 +282,13 @@ $('noteForm').addEventListener('submit', async e => {
   const m = $('noteMsg');
   const v = { name: $('n_name').value.trim(), text: $('n_text').value.trim() };
   if (!v.name || !v.text) { m.textContent = '이름과 메시지를 입력해 주세요.'; return; }
+  const btn = e.target.querySelector('button[type=submit]'); btn.disabled = true; m.textContent = '보내는 중…';
   try {
-    const r = await send(CONFIG.note, v);
-    if (r === 'demo') { m.textContent = '(미리보기) 아직 응답 저장소가 연결되지 않았습니다.'; return; }
-    m.textContent = '소중한 마음 감사합니다!';
-    notes.unshift(v); render(notes, false); e.target.reset();
+    const r = await send('note', v);
+    if (r === 'demo') m.textContent = '(미리보기) 아직 응답 저장소가 연결되지 않았습니다.';
+    else { m.textContent = '소중한 마음 감사합니다!'; notes.unshift(v); render(notes, false); e.target.reset(); }
   } catch { m.textContent = '전송에 실패했습니다. 잠시 후 다시 시도해 주세요.'; }
+  btn.disabled = false;
 });
 }
 </script>
