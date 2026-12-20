@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Next CHOIce · 최혁렬 교수님 은퇴기념식</title>
+<!-- 카톡 링크 미리보기 -->
+<meta property="og:title" content="The Next CHOIce · 최혁렬 교수님 은퇴기념식">
+<meta property="og:description" content="2027년 1월 16일(토) 17:00 호텔 삼정 · 참석 여부와 교수님께 한마디를 남겨 주세요">
+<meta property="og:image" content="poster.jpg">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#e6e7ea;--card:#fff;--ink:#16181d;--sub:#5d6270;--blue:#1d3fd8;--line:#d3d5db}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:560px;margin:0 auto;padding:0 0 48px}
+section{background:var(--card);margin:12px 12px 0;border-radius:18px;padding:28px 22px}
+h2{font-size:22px;line-height:1.3;margin:0 0 6px;letter-spacing:-.02em}
+h2 b{color:var(--blue)}
+.lead{color:var(--sub);margin:0 0 20px;font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.poster{display:block;width:100%;height:auto;background:#d9dbe0}
+.poster-ph{aspect-ratio:707/1000;display:grid;place-items:center;color:var(--sub);font-size:14px;background:#d9dbe0}
+.hero{padding:30px 22px 26px;text-align:center;background:var(--card);margin:0}
+.hero .slogan{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:0}
+.hero .slogan span{color:var(--blue)}
+.hero h1{font-size:22px;margin:10px 0 14px;letter-spacing:-.02em}
+.hero p{margin:0;color:var(--sub);font-size:15px}
+</style>
+<div id="posterWrap"><img class="poster" id="poster" src="poster.jpg" alt="최혁렬 교수님 은퇴기념식 포스터" onerror="this.outerHTML='<div class=\'poster-ph\'>포스터 이미지 자리 (poster.jpg)</div>'"></div>
+<div class="hero">
+  <p class="slogan">The Next <span>CHOI</span>ce</p>
+  <h1>최혁렬 교수님 은퇴기념식</h1>
+  <p>교수님의 새로운 선택(next CHOIce)을 응원하며,<br>그 뒤를 이어갈 제자들(next CHOIs)이 한자리에 모입니다.</p>
+</div>
+
+<style>
+.info{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.info li{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:baseline}
+.info dt,.info .k{font-size:14px;color:var(--sub)}
+.info .v{font-size:17px;font-weight:600}
+.info .v small{display:block;font-weight:400;font-size:14px;color:var(--sub)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.btn{flex:1 1 140px;display:inline-flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 15px/1 inherit;text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.gift{margin-top:20px;padding:16px;border-radius:14px;background:#eef1ff}
+.gift b{color:var(--blue)}
+</style>
+<section id="info">
+  <h2>행사 안내</h2>
+  <ul class="info">
+    <li><span class="k">일시</span><span class="v">2027년 1월 16일 (토)<small>오후 5시 ~ 9시</small></span></li>
+    <li><span class="k">장소</span><span class="v">호텔 삼정<small>서울 강남구 봉은사로 150 · 9호선 언주역 8번 출구 도보 약 5분</small></span></li>
+  </ul>
+  <div class="btns">
+    <a class="btn" href="https://map.naver.com/p/search/%ED%98%B8%ED%85%94%EC%82%BC%EC%A0%95" target="_blank" rel="noopener">네이버 지도</a>
+    <a class="btn" href="https://map.kakao.com/link/search/%ED%98%B8%ED%85%94%EC%82%BC%EC%A0%95" target="_blank" rel="noopener">카카오맵</a>
+    <button class="btn" id="copyAddr" type="button">주소 복사</button>
+  </div>
+  <div class="gift"><b>참석 혜택</b> · 참석자 대상 경품 추첨이 있습니다. <span id="giftDetail"></span></div>
+</section>
+
+<style>
+form{display:grid;gap:16px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+label .opt{font-weight:400;color:var(--sub)}
+input,textarea,select{width:100%;font:16px/1.4 inherit;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fafafb;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--blue);outline-offset:1px;background:#fff}
+.seg{display:flex;gap:8px}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{flex:1;display:block}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);border-radius:12px;font-weight:600;cursor:pointer;background:#fafafb}
+.seg input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
+.seg input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:6px}
+legend{font-size:14px;font-weight:600;padding:0;margin-bottom:6px}
+.msg{min-height:1.4em;font-size:14px;margin:0;color:var(--blue);font-weight:600}
+.msg.err{color:#c0362c}
+</style>
+<section id="rsvp">
+  <h2>참석 여부를 알려 주세요</h2>
+  <p class="lead">원활한 준비를 위해 <b>1월 9일(토)</b>까지 회신 부탁드립니다.</p>
+  <form id="rsvpForm" novalidate>
+    <label>성함<input id="r_name" name="name" required autocomplete="name"></label>
+    <label>졸업 구분·연도 <span class="opt">예: 박사 2026 / 석사 2015</span><input id="r_grad" name="grad"></label>
+    <fieldset>
+      <legend>참석 여부</legend>
+      <div class="seg">
+        <label><input type="radio" name="attend" id="r_a1" value="참석" checked><span>참석</span></label>
+        <label><input type="radio" name="attend" id="r_a2" value="불참"><span>불참</span></label>
+        <label><input type="radio" name="attend" id="r_a3" value="미정"><span>미정</span></label>
+      </div>
+    </fieldset>
+    <label>동반 인원 <span class="opt">본인 제외</span>
+      <select id="r_with" name="with"><option value="0">없음</option><option value="1">1명</option><option value="2">2명</option><option value="3">3명 이상</option></select>
+    </label>
+    <label>연락처 <span class="opt">당일 안내용 · 선택</span><input id="r_phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"></label>
+    <button class="btn primary" type="submit">회신 보내기</button>
+    <p class="msg" id="rsvpMsg" role="status"></p>
+  </form>
+</section>
+
+<style>
+.board{display:grid;gap:10px;margin-top:22px}
+.note{padding:16px;border-radius:14px;background:#f4f5f7;border:1px solid var(--line)}
+.note p{margin:0 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.note .by{font-size:13px;color:var(--sub);margin:0}
+.board-h{display:flex;justify-content:space-between;align-items:baseline;margin-top:26px}
+.board-h h3{margin:0;font-size:17px}
+.board-h span{font-size:13px;color:var(--sub)}
+.sample{font-size:12px;color:var(--sub);margin:6px 0 0}
+</style>
+<section id="message">
+  <h2>교수님께 <b>한마디</b></h2>
+  <p class="lead">남겨 주신 글은 아래에 함께 보이고, 행사 당일 교수님께 전해 드립니다.</p>
+  <form id="noteForm" novalidate>
+    <label>이름 <span class="opt">예: 이승연 (박사 2026)</span><input id="n_name" name="name" required></label>
+    <label>메시지<textarea id="n_text" name="text" maxlength="500" required></textarea></label>
+    <button class="btn primary" type="submit">남기기</button>
+    <p class="msg" id="noteMsg" role="status"></p>
+  </form>
+  <div class="board-h"><h3>남겨진 마음들</h3><span id="count"></span></div>
+  <div class="board" id="board"></div>
+  <p class="sample" id="sampleNote" hidden>위 글은 화면 확인용 예시입니다.</p>
+</section>
+
+<style>
+footer{text-align:center;color:var(--sub);font-size:13px;padding:28px 16px 0}
+</style>
+<footer>성균관대학교 최혁렬 교수님 연구실 제자 일동<br>문의 · 이승연, 임홍식</footer>
+</main>
+
+<script>
+{
+/* ===== 설정: 구글폼 연결 후 여기만 채우면 됩니다 ===== */
+const CONFIG = {
+  // 참석 회신용 구글폼: formResponse 주소와 각 질문의 entry 번호
+  rsvp: { action: "", fields: { name:"", grad:"", attend:"", with:"", phone:"" } },
+  // 한마디용 구글폼
+  note: { action: "", fields: { name:"", text:"" } },
+  // 한마디 응답 시트를 '웹에 게시(CSV)' 한 주소
+  notesCsv: "",
+  address: "서울 강남구 봉은사로 150 호텔 삼정",
+  giftDetail: ""
+};
+/* ===================================================== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if (CONFIG.giftDetail) $('giftDetail').textContent = CONFIG.giftDetail;
+
+$('copyAddr').addEventListener('click', async e => {
+  try { await navigator.clipboard.writeText(CONFIG.address); e.target.textContent = '복사됨'; }
+  catch { e.target.textContent = CONFIG.address; }
+});
+
+async function send(cfg, values) {
+  if (!cfg.action) return 'demo';
+  const body = new URLSearchParams();
+  for (const [k, entry] of Object.entries(cfg.fields)) if (entry) body.append(entry, values[k] ?? '');
+  await fetch(cfg.action, { method: 'POST', mode: 'no-cors', body });
+  return 'ok';
+}
+
+$('rsvpForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const m = $('rsvpMsg'); m.className = 'msg';
+  const v = { name: $('r_name').value.trim(), grad: $('r_grad').value.trim(),
+    attend: document.querySelector('input[name=attend]:checked').value,
+    with: $('r_with').value, phone: $('r_phone').value.trim() };
+  if (!v.name) { m.className = 'msg err'; m.textContent = '성함을 입력해 주세요.'; return; }
+  try {
+    const r = await send(CONFIG.rsvp, v);
+    m.textContent = r === 'demo' ? '(미리보기) 아직 응답 저장소가 연결되지 않았습니다.' : `${v.name}님, 회신 감사합니다!`;
+    if (r === 'ok') e.target.reset();
+  } catch { m.className = 'msg err'; m.textContent = '전송에 실패했습니다. 잠시 후 다시 시도해 주세요.'; }
+});
+
+const SAMPLE = [
+  { name: '홍길동 (박사 2015)', text: '교수님 덕분에 연구자로서의 길을 걸을 수 있었습니다. 새로운 시작을 진심으로 응원합니다.' },
+  { name: '김철수 (석사 2020)', text: '언제나 "왜?"를 먼저 물으시던 교수님의 질문이 지금도 제 일의 기준입니다. 감사합니다!' }
+];
+let notes = [];
+function render(list, sample) {
+  $('board').innerHTML = list.map(n => `<div class="note"><p>${esc(n.text)}</p><p class="by">${esc(n.name)}</p></div>`).join('');
+  $('count').textContent = sample ? '' : `${list.length}개`;
+  $('sampleNote').hidden = !sample;
+}
+function parseCsv(t) {
+  const rows = []; let row = [], f = '', q = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (q) { if (c === '"') { if (t[i+1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(f); f = ''; }
+    else if (c === '\n') { row.push(f); rows.push(row); row = []; f = ''; }
+    else if (c !== '\r') f += c;
+  }
+  if (f || row.length) { row.push(f); rows.push(row); }
+  return rows;
+}
+async function loadNotes() {
+  if (!CONFIG.notesCsv) { render(SAMPLE, true); return; }
+  try {
+    const t = await (await fetch(CONFIG.notesCsv + (CONFIG.notesCsv.includes('?') ? '&' : '?') + 't=' + Date.now())).text();
+    // 시트 열 순서: 타임스탬프, 이름, 메시지
+    notes = parseCsv(t).slice(1).filter(r => r[2]).map(r => ({ name: r[1], text: r[2] })).reverse();
+    render(notes, false);
+  } catch { render([], false); }
+}
+loadNotes();
+
+$('noteForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const m = $('noteMsg'); m.className = 'msg';
+  const v = { name: $('n_name').value.trim(), text: $('n_text').value.trim() };
+  if (!v.name || !v.text) { m.className = 'msg err'; m.textContent = '이름과 메시지를 입력해 주세요.'; return; }
+  try {
+    const r = await send(CONFIG.note, v);
+    if (r === 'demo') { m.textContent = '(미리보기) 아직 응답 저장소가 연결되지 않았습니다.'; return; }
+    m.textContent = '소중한 마음 감사합니다!';
+    notes.unshift(v); render(notes, false); e.target.reset();
+  } catch { m.className = 'msg err'; m.textContent = '전송에 실패했습니다. 잠시 후 다시 시도해 주세요.'; }
+});
+}
+</script>
+</body>
+</html>
