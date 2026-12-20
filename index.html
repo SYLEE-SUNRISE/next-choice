@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,700&display=swap">
 <style>
-:root{--bg:#0c0d10;--ink:#f3f2ef;--sub:#9b9ea6;--red:#e5212f;--card:#16181d;--line:#2a2d34}
+:root{--bg:#f7f6f3;--ink:#17191d;--sub:#6b6e75;--red:#d71f2c;--card:#fff;--line:#e3e1dc}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
@@ -30,24 +30,24 @@ section{padding:88px 0 0}
 <body>
 
 <style>
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;padding:0}
-.hero::before{content:"";position:absolute;left:50%;bottom:-12%;width:140vw;max-width:900px;aspect-ratio:1;transform:translateX(-50%);background:radial-gradient(circle,rgba(229,33,47,.55) 0%,rgba(229,33,47,.18) 35%,transparent 62%);pointer-events:none}
+.hero{position:relative;display:flex;flex-direction:column;overflow:hidden;padding:0}
+.hero::before{content:"";position:absolute;left:50%;bottom:0;width:min(86vw,470px);height:min(62vw,340px);transform:translateX(-50%);background:#e9e7e2;border-radius:999px 999px 0 0;pointer-events:none}
 .hero .wrap{position:relative;z-index:2;padding-top:56px;width:100%}
 .meta{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--sub);border-top:1px solid var(--line);padding-top:12px}
-.title{margin:34px 0 0;line-height:.92}
-.title .serif{display:block;font-size:clamp(40px,11vw,60px);color:var(--ink)}
-.title .big{display:block;font-weight:900;font-size:clamp(84px,25vw,150px);letter-spacing:-.06em;margin-left:-.04em}
-.sub{margin:18px 0 0;font-size:19px;font-weight:700;letter-spacing:-.02em}
-.sub span{display:block;font-size:14px;font-weight:500;color:var(--sub);margin-top:4px}
-.hero img{position:relative;z-index:1;display:block;width:min(128vw,660px);max-width:none;margin:auto 0 0 50%;transform:translateX(-50%);filter:drop-shadow(0 0 40px rgba(0,0,0,.6))}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(transparent,var(--bg));z-index:1}
-.cue{position:absolute;z-index:3;left:50%;bottom:18px;transform:translateX(-50%);font-size:12px;color:var(--sub);text-decoration:none;letter-spacing:.06em}
+.title{margin:40px 0 0;line-height:1.1}
+.title .serif{font-size:clamp(26px,7vw,34px)}
+.title .big{font-weight:900;font-size:clamp(26px,7vw,34px);letter-spacing:-.03em;margin-left:.2em}
+.sub{margin:14px 0 0;font-size:clamp(34px,9.5vw,46px);line-height:1.18;font-weight:800;letter-spacing:-.04em}
+.sub span{display:block;font-size:15px;font-weight:500;color:var(--sub);margin-top:12px;letter-spacing:0}
+.hero img{position:relative;z-index:1;display:block;width:min(92vw,500px);margin:44px auto 0}
+.hero::after{content:none}
+.cue{display:none}
 </style>
 <header class="hero">
   <div class="wrap">
     <div class="meta"><span>2027. 1. 16 SAT</span><span>HOTEL SAMJUNG</span></div>
-    <h1 class="title"><span class="serif">The Next</span><span class="big"><span class="red">CHOI</span>ce</span></h1>
-    <p class="sub">최혁렬 교수님 은퇴기념식<span>성균관대학교 최혁렬 교수님 연구실 제자 일동</span></p>
+    <p class="title"><span class="serif">The Next</span><span class="big"><span class="red">CHOI</span>ce</span></p>
+    <h1 class="sub">최혁렬 교수님<br>은퇴기념식<span>성균관대학교 최혁렬 교수님 연구실 제자 일동</span></h1>
   </div>
   <img src="assets/prof.png" alt="최혁렬 교수님">
   <a class="cue" href="#meaning">아래로 ↓</a>
@@ -56,7 +56,7 @@ section{padding:88px 0 0}
 <style>
 .duo{display:grid;gap:34px;margin-top:30px}
 .duo p{margin:0}
-.duo .w{font-size:clamp(40px,11vw,56px);font-weight:900;letter-spacing:-.045em;line-height:1}
+.duo .w{font-size:clamp(32px,9vw,42px);font-weight:900;letter-spacing:-.04em;line-height:1}
 .duo .w .serif{font-weight:500;letter-spacing:0;margin-right:.18em}
 .duo .k{font-size:17px;color:var(--sub);margin-top:10px}
 .duo .k b{color:var(--ink)}
@@ -71,16 +71,16 @@ section{padding:88px 0 0}
 
 <style>
 .path{list-style:none;margin:30px 0 0;padding:0;position:relative}
-.path::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--line),var(--line) 70%,var(--red))}
+.path::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:var(--line)}
 .path li{position:relative;padding:0 0 34px 38px}
-.path li::before{content:"";position:absolute;left:0;top:8px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid #5a5e68}
+.path li::before{content:"";position:absolute;left:0;top:8px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid #b9b7b1}
 .path .at{font-size:13px;color:var(--sub);font-weight:600}
 .path h3{margin:2px 0 4px;font-size:24px;letter-spacing:-.02em;font-weight:800}
 .path p{margin:0;color:var(--sub);font-size:15px}
 .path li.now::before{border-color:var(--ink)}
 .path li.next{padding-bottom:0}
-.path li.next::before{background:var(--red);border-color:var(--red);box-shadow:0 0 0 6px rgba(229,33,47,.2)}
-.path li.next h3{font-size:30px}
+.path li.next::before{background:var(--ink);border-color:var(--ink)}
+.path li.next h3{font-size:26px}
 </style>
 <section id="path"><div class="wrap">
   <p class="eyebrow rv">교수님이 걸어온 길</p>
@@ -89,7 +89,7 @@ section{padding:88px 0 0}
     <li class="rv"><span class="at">성균관대학교</span><h3>IRMS Lab</h3><p>Intelligent Robotics &amp; Mechatronics System</p></li>
     <li class="rv"><span class="at">성균관대학교</span><h3>Robotics Innovatory</h3><p>새 이름으로 이어 온 연구실</p></li>
     <li class="rv now"><span class="at">그리고 현장으로</span><h3>AIDIN ROBOTICS</h3><p>연구를 제품으로</p></li>
-    <li class="rv next"><span class="at red">2027 —</span><h3><span class="serif" style="font-weight:700">The Next</span> <span class="red">CHOI</span>ce</h3><p>교수님의 다음 선택을 응원합니다</p></li>
+    <li class="rv next"><span class="at">2027 —</span><h3><span class="serif" style="font-weight:700">The Next</span> <span class="red">CHOI</span>ce</h3><p>교수님의 다음 선택을 응원합니다</p></li>
   </ol>
 </div></section>
 
@@ -103,9 +103,9 @@ section{padding:88px 0 0}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .btn{flex:1 1 30%;display:inline-flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px/1 inherit;text-decoration:none;cursor:pointer;font-family:inherit}
 .btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.btn.primary{background:var(--red);border-color:var(--red);color:#fff;font-size:16px}
-.gift{margin-top:18px;padding:18px 20px;border-radius:14px;background:linear-gradient(120deg,rgba(229,33,47,.22),rgba(229,33,47,.06));border:1px solid rgba(229,33,47,.35);font-size:15px}
-.gift b{color:#ff5a64}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff;font-size:16px}
+.gift{margin-top:18px;padding:18px 20px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:15px}
+.gift b{color:var(--ink)}
 </style>
 <section id="info"><div class="wrap">
   <p class="eyebrow rv">초대의 글</p>
@@ -136,9 +136,9 @@ legend{font-size:14px;font-weight:600;padding:0;margin-bottom:7px}
 .seg label{flex:1;display:block;position:relative}
 .seg input{position:absolute;opacity:0;width:1px;height:1px}
 .seg span{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:700;cursor:pointer}
-.seg input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.seg input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
 .seg input:focus-visible+span{outline:2px solid var(--red);outline-offset:2px}
-.msg{min-height:1.4em;font-size:14px;margin:0;color:#ff6b74;font-weight:600}
+.msg{min-height:1.4em;font-size:14px;margin:0;color:var(--red);font-weight:600}
 .lead{color:var(--sub);margin:0}
 </style>
 <section id="rsvp"><div class="wrap">
@@ -192,10 +192,10 @@ legend{font-size:14px;font-weight:600;padding:0;margin-bottom:7px}
 
 <style>
 footer{margin-top:110px;padding:44px 24px 40px;border-top:1px solid var(--line);text-align:center}
-.end{font-size:clamp(30px,9vw,44px);font-weight:900;letter-spacing:-.045em;line-height:1;margin:0}
+.end{font-size:clamp(24px,7vw,30px);font-weight:900;letter-spacing:-.03em;line-height:1;margin:0}
 .end .serif{font-weight:500;letter-spacing:0}
-.logos{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:22px 28px;margin:40px auto 0;max-width:520px;opacity:.55}
-.logos img{height:30px;width:auto}
+.logos{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:22px 28px;margin:36px auto 0;max-width:520px;opacity:.4}
+.logos img{height:30px;width:auto;filter:invert(1)}
 .logos img.s{height:38px}
 .host{font-size:13px;color:var(--sub);margin:30px 0 0}
 </style>
