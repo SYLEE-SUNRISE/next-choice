@@ -31,7 +31,7 @@ section{padding:88px 0 0}
 
 <style>
 .hero{position:relative;display:flex;flex-direction:column;overflow:hidden;padding:0;background:linear-gradient(180deg,#e7e3dc 0%,#efece6 55%,#f2f0eb 100%)}
-.hero::before{content:"";position:absolute;left:50%;bottom:0;width:min(86vw,470px);height:min(62vw,340px);transform:translateX(-50%);background:#e3dfd7;border-radius:999px 999px 0 0;pointer-events:none}
+.portrait{position:relative;z-index:1;width:min(80vw,420px);margin:40px auto 0;background:#e3dfd7;border-radius:999px 999px 0 0;overflow:hidden;padding-top:28px}
 .hero .wrap{position:relative;z-index:2;padding-top:56px;width:100%}
 .meta{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--sub);border-top:1px solid var(--line);padding-top:12px}
 .title{margin:40px 0 0;line-height:1.1}
@@ -39,7 +39,7 @@ section{padding:88px 0 0}
 .title .big{font-weight:900;font-size:clamp(26px,7vw,34px);letter-spacing:-.03em;margin-left:.2em}
 .sub{margin:14px 0 0;font-size:clamp(34px,9.5vw,46px);line-height:1.18;font-weight:800;letter-spacing:-.04em}
 .sub span{display:block;font-size:15px;font-weight:500;color:var(--sub);margin-top:12px;letter-spacing:0}
-.hero img{position:relative;z-index:1;display:block;width:min(92vw,500px);margin:44px auto 0}
+.portrait img{display:block;width:104%;margin-left:-2%}
 .hero::after{content:none}
 .cue{display:none}
 </style>
@@ -49,7 +49,7 @@ section{padding:88px 0 0}
     <p class="title"><span class="serif">The Next</span><span class="big"><span class="red">CHOI</span>ce</span></p>
     <h1 class="sub">최혁렬 교수님<br>은퇴기념식<span>성균관대학교 최혁렬 교수님 연구실 제자 일동</span></h1>
   </div>
-  <img src="assets/prof.png?v=3" alt="최혁렬 교수님">
+  <div class="portrait"><img src="assets/prof2.png?v=1" alt="최혁렬 교수님"></div>
   <a class="cue" href="#meaning">아래로 ↓</a>
 </header>
 
@@ -90,6 +90,7 @@ section{padding:88px 0 0}
     <div class="track" id="track" tabindex="0" aria-label="교수님 사진">
       <figure><img src="assets/photos/p1.jpg?v=1" alt="발표 중인 교수님" style="object-position:42% 30%" loading="lazy"></figure>
       <figure><img src="assets/photos/p2.jpg?v=1" alt="강연하시는 교수님" style="object-position:50% 45%" loading="lazy"></figure>
+      <figure><img src="assets/photos/p4.jpg?v=1" alt="교수님 사진" style="object-position:50% 40%" loading="lazy"></figure>
       <figure><img src="assets/photos/p3.jpg?v=1" alt="교수님 프로필 사진" style="object-position:50% 30%" loading="lazy"></figure>
     </div>
     <div class="gctl"><div class="dots" id="dots"></div><div class="arrows"><button type="button" id="prev" aria-label="이전 사진">‹</button><button type="button" id="next" aria-label="다음 사진">›</button></div></div>
@@ -308,7 +309,7 @@ $('noteForm').addEventListener('submit', async e => {
   document.getElementById('next').addEventListener('click', () => { go(cur + 1); restart(); });
   track.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { go(cur - 1); restart(); } if (e.key === 'ArrowRight') { go(cur + 1); restart(); } });
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function restart() { clearInterval(timer); if (!reduce) timer = setInterval(() => go(cur + 1), 4500); }
+  function restart() { clearInterval(timer); if (!reduce) timer = setInterval(() => go(cur + 1), 2000); }
   track.addEventListener('touchstart', restart, { passive: true });
   mark(); restart();
 }
