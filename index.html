@@ -70,6 +70,33 @@ section{padding:88px 0 0}
 </div></section>
 
 <style>
+.gal{margin-top:28px;position:relative}
+.track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:18px}
+.track::-webkit-scrollbar{display:none}
+.track figure{flex:0 0 100%;margin:0;scroll-snap-align:center;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#e3dfd7}
+.track img{width:100%;height:100%;object-fit:cover;display:block}
+.gctl{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.dots{display:flex;gap:7px}
+.dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#cbc6bc;cursor:pointer}
+.dots button[aria-current=true]{background:var(--ink);width:22px;border-radius:4px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+.arrows button:focus-visible,.dots button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+</style>
+<section id="photos"><div class="wrap">
+  <p class="eyebrow rv">기억 속의 교수님</p>
+  <h2 class="rv">함께한 순간들</h2>
+  <div class="gal rv">
+    <div class="track" id="track" tabindex="0" aria-label="교수님 사진">
+      <figure><img src="assets/photos/p1.jpg?v=1" alt="발표 중인 교수님" style="object-position:42% 30%" loading="lazy"></figure>
+      <figure><img src="assets/photos/p2.jpg?v=1" alt="강연하시는 교수님" style="object-position:50% 45%" loading="lazy"></figure>
+      <figure><img src="assets/photos/p3.jpg?v=1" alt="교수님 프로필 사진" style="object-position:50% 30%" loading="lazy"></figure>
+    </div>
+    <div class="gctl"><div class="dots" id="dots"></div><div class="arrows"><button type="button" id="prev" aria-label="이전 사진">‹</button><button type="button" id="next" aria-label="다음 사진">›</button></div></div>
+  </div>
+</div></section>
+
+<style>
 .letter{font-size:17px;line-height:1.85;margin:0}
 .info{margin:34px 0 0;display:grid;gap:0;border-top:1px solid var(--line)}
 .info div{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
@@ -266,6 +293,24 @@ $('noteForm').addEventListener('submit', async e => {
   } catch { m.textContent = '전송에 실패했습니다. 잠시 후 다시 시도해 주세요.'; }
   btn.disabled = false;
 });
+}
+{
+  const track = document.getElementById('track'), dots = document.getElementById('dots');
+  const items = [...track.children];
+  dots.innerHTML = items.map((_, i) => `<button type="button" aria-label="${i+1}번째 사진"></button>`).join('');
+  const db = [...dots.children];
+  let cur = 0, timer;
+  const go = i => { cur = (i + items.length) % items.length; track.scrollTo({ left: items[cur].offsetLeft - track.offsetLeft, behavior: 'smooth' }); };
+  const mark = () => { const i = Math.round(track.scrollLeft / track.clientWidth); cur = i; db.forEach((b, j) => b.setAttribute('aria-current', j === i)); };
+  track.addEventListener('scroll', () => { clearTimeout(track._t); track._t = setTimeout(mark, 80); });
+  db.forEach((b, i) => b.addEventListener('click', () => { go(i); restart(); }));
+  document.getElementById('prev').addEventListener('click', () => { go(cur - 1); restart(); });
+  document.getElementById('next').addEventListener('click', () => { go(cur + 1); restart(); });
+  track.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { go(cur - 1); restart(); } if (e.key === 'ArrowRight') { go(cur + 1); restart(); } });
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function restart() { clearInterval(timer); if (!reduce) timer = setInterval(() => go(cur + 1), 4500); }
+  track.addEventListener('touchstart', restart, { passive: true });
+  mark(); restart();
 }
 </script>
 </body>
