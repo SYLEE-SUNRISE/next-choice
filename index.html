@@ -34,7 +34,7 @@ section~section::before{content:"";position:absolute;top:0;left:50%;width:min(10
 <script>
 /* 새 버전이 올라오면 저장된 옛 화면 대신 자동으로 새로 불러옵니다. 수정할 때 아래 값과 version.txt를 같이 바꿉니다. */
 {
-  const VER = '20261222t';
+  const VER = '20261222u';
   fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
     t = t.trim();
     if (/^[0-9a-z]{6,20}$/.test(t) && t !== VER && new URLSearchParams(location.search).get('v') !== t) location.replace(location.pathname + '?v=' + t + location.hash);
@@ -263,13 +263,29 @@ legend{font-size:15px;font-weight:600;padding:0;margin-bottom:7px}
 </div></section>
 
 <style>
-.board{display:grid;gap:12px;margin-top:30px}
-.note{padding:20px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
-.note p{margin:0 0 10px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
-.note .by{font-size:13px;color:var(--sub);margin:0}
-.board-h{display:flex;justify-content:space-between;align-items:baseline;margin-top:44px}
+.board{display:flex;gap:12px;margin-top:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;position:relative}
+.board::-webkit-scrollbar{display:none}
+.board:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:16px}
+.note{flex:0 0 86%;box-sizing:border-box;height:190px;display:flex;flex-direction:column;align-items:flex-start;padding:20px;border-radius:16px;background:var(--card);border:1px solid var(--line);scroll-snap-align:start}
+.note:only-child{flex-basis:100%}
+@media(min-width:560px){.note{flex-basis:calc(50% - 6px)}}
+.note .t{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.6;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.note .b{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;margin-top:auto}
+.note .by{font-size:13px;color:var(--sub);margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.note .more{flex:none;border:0;background:none;padding:12px;margin:-12px;font:600 13px/1.2 inherit;font-family:inherit;color:var(--green);cursor:pointer}
+.board-h{display:flex;justify-content:space-between;align-items:center;margin-top:44px;min-height:40px}
 .board-h h3{margin:0;font-size:18px}
 .board-h span{font-size:13px;color:var(--sub)}
+.board-h .r{display:flex;align-items:center;gap:8px}
+.board-h .mv{display:flex;gap:6px}
+.board-h .mv[hidden]{display:none}
+.board-h .mv button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.board-h .mv button:disabled{opacity:.3;cursor:default}
+#noteBox{width:min(520px,calc(100vw - 40px));max-height:80dvh;box-sizing:border-box;padding:26px 24px 20px;border:0;border-radius:18px;color:var(--ink);overflow:auto}
+#noteBox::backdrop{background:rgba(8,14,28,.55)}
+#noteBox .t{margin:0 0 14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.7}
+#noteBox .by{margin:0 0 18px;font-size:14px;color:var(--sub)}
+#noteBox button{width:100%;min-height:46px;border:0;border-radius:12px;background:var(--ink);color:#fff;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}
 .sample{font-size:12px;color:var(--sub);margin:8px 0 0}
 </style>
 <section id="message"><div class="wrap">
@@ -282,8 +298,8 @@ legend{font-size:15px;font-weight:600;padding:0;margin-bottom:7px}
     <button class="btn primary" type="submit">남기기</button>
     <p class="msg" id="noteMsg" role="status"></p>
   </form>
-  <div class="board-h"><h3>함께 전하는 마음들</h3><span id="count"></span></div>
-  <div class="board" id="board"></div>
+  <div class="board-h"><h3>함께 전하는 마음들</h3><div class="r"><span id="count"></span><div class="mv" id="noteMv" hidden><button type="button" id="nPrev" aria-label="이전 글">‹</button><button type="button" id="nNext" aria-label="다음 글">›</button></div></div></div>
+  <div class="board" id="board" tabindex="0" role="group" aria-label="함께 전하는 마음들"></div>
   <p class="sample" id="sampleNote" hidden>위 글은 화면 확인용 예시입니다.</p>
 </div></section>
 
@@ -343,6 +359,7 @@ footer{margin-top:110px;padding:44px 24px 40px;border-top:1px solid var(--line);
   <p class="host">성균관대학교 최혁렬 교수님 연구실 제자 일동</p>
 </footer>
 
+<dialog id="noteBox" aria-label="남긴 글 전체 보기"><p class="t" id="nbT"></p><p class="by" id="nbB"></p><button type="button">닫기</button></dialog>
 <dialog id="box" aria-label="사진 크게 보기"><img id="boxImg" alt="크게 본 사진"><button type="button">닫기</button></dialog>
 <script>
 {
@@ -377,13 +394,13 @@ $('rsvpForm').addEventListener('submit', async e => {
   const v = { name: $('r_name').value.trim(), grad: $('r_grad').value.trim(),
     attend: document.querySelector('input[name=attend]:checked').value,
     with: $('r_with').value, phone: $('r_phone').value.trim().replace(/^(01\d)[-. ]?(\d{3,4})[-. ]?(\d{4})$/, '$1-$2-$3') };
-  if (!v.name) { m.textContent = '성함을 입력해 주세요.'; return; }
-  const btn = e.target.querySelector('button[type=submit]'); btn.disabled = true; m.textContent = '보내는 중…';
+  if (!v.name) { m.className = 'msg'; m.textContent = '성함을 입력해 주세요.'; return; }
+  const btn = e.target.querySelector('button[type=submit]'); btn.disabled = true; m.className = 'msg ok'; m.textContent = '보내는 중…';
   try {
     const r = await send('rsvp', v);
     m.textContent = r === 'demo' ? '(미리보기) 아직 응답 저장소가 연결되지 않았습니다.' : `${v.name}님, 회신 감사합니다!`;
     if (r === 'ok') e.target.reset();
-  } catch { m.textContent = '전송에 실패했습니다. 잠시 후 다시 시도해 주세요.'; }
+  } catch { m.className = 'msg'; m.textContent = '전송에 실패했습니다. 잠시 후 다시 시도해 주세요.'; }
   btn.disabled = false;
 });
 
@@ -391,9 +408,33 @@ const SAMPLE = [
   { name: '홍길동 (박사 2015)', text: '교수님 덕분에 연구자로서의 길을 걸을 수 있었습니다. 새로운 시작을 진심으로 응원합니다.' },
   { name: '김철수 (석사 2020)', text: '언제나 "왜?"를 먼저 물으시던 교수님의 질문이 지금도 제 일의 기준입니다. 감사합니다!' }
 ];
-let notes = [];
+let notes = [], shown = [];
+// 글이 카드보다 길면 '더 보기', 카드가 넘치면 좌우 버튼을 보여 줍니다
+function fitNotes() {
+  const bd = $('board');
+  [...bd.children].forEach((c, i) => {
+    c.querySelector('.more')?.remove();
+    const t = c.querySelector('.t');
+    if (t.scrollHeight <= t.clientHeight + 2) return;
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'more'; x.textContent = '더 보기';
+    x.onclick = () => { $('nbT').textContent = shown[i].text; $('nbB').textContent = shown[i].name; $('noteBox').showModal(); $('noteBox').scrollTop = 0; };
+    c.querySelector('.b').append(x);
+  });
+  moveState();
+}
+function moveState() {
+  const bd = $('board'), max = bd.scrollWidth - bd.clientWidth;
+  $('noteMv').hidden = max < 4; $('nPrev').disabled = bd.scrollLeft < 4; $('nNext').disabled = bd.scrollLeft > max - 4;
+}
+const moveNotes = d => { const bd = $('board'), c = bd.firstElementChild; if (c) bd.scrollBy({ left: d * (c.offsetWidth + 12) * Math.max(1, Math.round(bd.clientWidth / (c.offsetWidth + 12))), behavior: 'smooth' }); };
+$('nPrev').addEventListener('click', () => moveNotes(-1));
+$('nNext').addEventListener('click', () => moveNotes(1));
+$('board').addEventListener('scroll', moveState, { passive: true });
+addEventListener('resize', fitNotes); document.fonts?.ready.then(fitNotes);
+$('noteBox').addEventListener('click', e => { if (e.target === $('noteBox') || e.target.tagName === 'BUTTON') $('noteBox').close(); });
 function render(list, sample) {
-  $('board').innerHTML = list.map(n => `<div class="note"><p>${esc(n.text)}</p><p class="by">${esc(n.name)}</p></div>`).join('');
+  $('board').innerHTML = list.map(n => `<div class="note"><p class="t">${esc(n.text)}</p><div class="b"><p class="by">${esc(n.name)}</p></div></div>`).join('');
+  $('board').scrollLeft = 0; shown = list; fitNotes();
   $('count').textContent = sample ? '' : `${list.length}개`;
   $('sampleNote').hidden = !sample;
 }
@@ -486,13 +527,13 @@ $('noteForm').addEventListener('submit', async e => {
   e.preventDefault();
   const m = $('noteMsg');
   const v = { name: $('n_name').value.trim(), text: $('n_text').value.trim() };
-  if (!v.name || !v.text) { m.textContent = '이름과 메시지를 입력해 주세요.'; return; }
-  const btn = e.target.querySelector('button[type=submit]'); btn.disabled = true; m.textContent = '보내는 중…';
+  if (!v.name || !v.text) { m.className = 'msg'; m.textContent = '이름과 메시지를 입력해 주세요.'; return; }
+  const btn = e.target.querySelector('button[type=submit]'); btn.disabled = true; m.className = 'msg ok'; m.textContent = '보내는 중…';
   try {
     const r = await send('note', v);
     if (r === 'demo') m.textContent = '(미리보기) 아직 응답 저장소가 연결되지 않았습니다.';
     else { m.textContent = '소중한 마음 감사합니다!'; notes.unshift(v); render(notes, false); e.target.reset(); }
-  } catch { m.textContent = '전송에 실패했습니다. 잠시 후 다시 시도해 주세요.'; }
+  } catch { m.className = 'msg'; m.textContent = '전송에 실패했습니다. 잠시 후 다시 시도해 주세요.'; }
   btn.disabled = false;
 });
 }
