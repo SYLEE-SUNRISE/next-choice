@@ -34,7 +34,7 @@ section~section::before{content:"";position:absolute;top:0;left:50%;width:min(10
 <script>
 /* 새 버전이 올라오면 저장된 옛 화면 대신 자동으로 새로 불러옵니다. 수정할 때 아래 값과 version.txt를 같이 바꿉니다. */
 {
-  const VER = '20261222u';
+  const VER = '20261222v';
   fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
     t = t.trim();
     if (/^[0-9a-z]{6,20}$/.test(t) && t !== VER && new URLSearchParams(location.search).get('v') !== t) location.replace(location.pathname + '?v=' + t + location.hash);
@@ -263,13 +263,13 @@ legend{font-size:15px;font-weight:600;padding:0;margin-bottom:7px}
 </div></section>
 
 <style>
-.board{display:flex;gap:12px;margin-top:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;position:relative}
+.board{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--r,3),112px);grid-auto-columns:100%;gap:10px 14px;margin-top:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;position:relative}
 .board::-webkit-scrollbar{display:none}
+.board:empty{display:none}
 .board:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:16px}
-.note{flex:0 0 86%;box-sizing:border-box;height:190px;display:flex;flex-direction:column;align-items:flex-start;padding:20px;border-radius:16px;background:var(--card);border:1px solid var(--line);scroll-snap-align:start}
-.note:only-child{flex-basis:100%}
-@media(min-width:560px){.note{flex-basis:calc(50% - 6px)}}
-.note .t{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.6;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.note{box-sizing:border-box;min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding:15px 18px 13px;border-radius:16px;background:var(--card);border:1px solid var(--line);}
+.note:nth-child(3n+1){scroll-snap-align:start}
+.note .t{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15.5px;line-height:1.55;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .note .b{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;margin-top:auto}
 .note .by{font-size:13px;color:var(--sub);margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .note .more{flex:none;border:0;background:none;padding:12px;margin:-12px;font:600 13px/1.2 inherit;font-family:inherit;color:var(--green);cursor:pointer}
@@ -277,7 +277,8 @@ legend{font-size:15px;font-weight:600;padding:0;margin-bottom:7px}
 .board-h h3{margin:0;font-size:18px}
 .board-h span{font-size:13px;color:var(--sub)}
 .board-h .r{display:flex;align-items:center;gap:8px}
-.board-h .mv{display:flex;gap:6px}
+.board-h .mv{display:flex;align-items:center;gap:8px}
+.board-h .mv span{min-width:38px;text-align:center;font-variant-numeric:tabular-nums}
 .board-h .mv[hidden]{display:none}
 .board-h .mv button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
 .board-h .mv button:disabled{opacity:.3;cursor:default}
@@ -298,7 +299,7 @@ legend{font-size:15px;font-weight:600;padding:0;margin-bottom:7px}
     <button class="btn primary" type="submit">남기기</button>
     <p class="msg" id="noteMsg" role="status"></p>
   </form>
-  <div class="board-h"><h3>함께 전하는 마음들</h3><div class="r"><span id="count"></span><div class="mv" id="noteMv" hidden><button type="button" id="nPrev" aria-label="이전 글">‹</button><button type="button" id="nNext" aria-label="다음 글">›</button></div></div></div>
+  <div class="board-h"><h3>함께 전하는 마음들</h3><div class="r"><span id="count"></span><div class="mv" id="noteMv" hidden><button type="button" id="nPrev" aria-label="이전 글">‹</button><span id="nPage"></span><button type="button" id="nNext" aria-label="다음 글">›</button></div></div></div>
   <div class="board" id="board" tabindex="0" role="group" aria-label="함께 전하는 마음들"></div>
   <p class="sample" id="sampleNote" hidden>위 글은 화면 확인용 예시입니다.</p>
 </div></section>
@@ -409,7 +410,7 @@ const SAMPLE = [
   { name: '김철수 (석사 2020)', text: '언제나 "왜?"를 먼저 물으시던 교수님의 질문이 지금도 제 일의 기준입니다. 감사합니다!' }
 ];
 let notes = [], shown = [];
-// 글이 카드보다 길면 '더 보기', 카드가 넘치면 좌우 버튼을 보여 줍니다
+// 한 화면에 세 개씩. 글이 카드보다 길면 '더 보기', 네 개부터 좌우 버튼을 보여 줍니다
 function fitNotes() {
   const bd = $('board');
   [...bd.children].forEach((c, i) => {
@@ -424,9 +425,10 @@ function fitNotes() {
 }
 function moveState() {
   const bd = $('board'), max = bd.scrollWidth - bd.clientWidth;
-  $('noteMv').hidden = max < 4; $('nPrev').disabled = bd.scrollLeft < 4; $('nNext').disabled = bd.scrollLeft > max - 4;
+  const w = bd.clientWidth + 14; $('nPage').textContent = `${Math.round(bd.scrollLeft / w) + 1} / ${Math.max(1, Math.ceil(shown.length / 3))}`;
+  $('noteMv').hidden = shown.length < 4; $('nPrev').disabled = bd.scrollLeft < 4; $('nNext').disabled = bd.scrollLeft > max - 4;
 }
-const moveNotes = d => { const bd = $('board'), c = bd.firstElementChild; if (c) bd.scrollBy({ left: d * (c.offsetWidth + 12) * Math.max(1, Math.round(bd.clientWidth / (c.offsetWidth + 12))), behavior: 'smooth' }); };
+const moveNotes = d => { const bd = $('board'), w = bd.clientWidth + 14; bd.scrollTo({ left: (Math.round(bd.scrollLeft / w) + d) * w, behavior: 'smooth' }); };
 $('nPrev').addEventListener('click', () => moveNotes(-1));
 $('nNext').addEventListener('click', () => moveNotes(1));
 $('board').addEventListener('scroll', moveState, { passive: true });
@@ -434,7 +436,7 @@ addEventListener('resize', fitNotes); document.fonts?.ready.then(fitNotes);
 $('noteBox').addEventListener('click', e => { if (e.target === $('noteBox') || e.target.tagName === 'BUTTON') $('noteBox').close(); });
 function render(list, sample) {
   $('board').innerHTML = list.map(n => `<div class="note"><p class="t">${esc(n.text)}</p><div class="b"><p class="by">${esc(n.name)}</p></div></div>`).join('');
-  $('board').scrollLeft = 0; shown = list; fitNotes();
+  $('board').style.setProperty('--r', Math.min(3, list.length || 1)); $('board').scrollLeft = 0; shown = list; fitNotes();
   $('count').textContent = sample ? '' : `${list.length}개`;
   $('sampleNote').hidden = !sample;
 }
