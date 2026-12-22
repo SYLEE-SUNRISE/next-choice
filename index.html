@@ -34,7 +34,7 @@ section~section::before{content:"";position:absolute;top:0;left:50%;width:min(10
 <script>
 /* 새 버전이 올라오면 저장된 옛 화면 대신 자동으로 새로 불러옵니다. 수정할 때 아래 값과 version.txt를 같이 바꿉니다. */
 {
-  const VER = '20261222x';
+  const VER = '20261222y';
   fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
     t = t.trim();
     if (/^[0-9a-z]{6,20}$/.test(t) && t !== VER && new URLSearchParams(location.search).get('v') !== t) location.replace(location.pathname + '?v=' + t + location.hash);
@@ -361,22 +361,18 @@ footer{margin-top:110px;padding:44px 24px 40px;border-top:1px solid var(--line);
 </footer>
 
 <style>
-#bgmBtn{position:fixed;z-index:20;right:max(14px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;height:44px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.94);color:var(--sub);font-family:inherit;font-size:13px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 3px 14px rgba(15,26,48,.12)}
-#bgmBtn b{min-width:26px;text-align:left}
+#bgmBtn{position:fixed;z-index:20;right:max(14px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));display:grid;place-items:center;width:46px;height:46px;padding:0;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.94);color:var(--sub);cursor:pointer;box-shadow:0 3px 14px rgba(15,26,48,.12)}
+#bgmBtn svg{width:23px;height:23px;display:block}
 #bgmBtn.on{color:var(--green);border-color:var(--green)}
+#bgmBtn.on .cut{display:none}
 #bgmBtn:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-#bgmBtn i{display:flex;align-items:flex-end;gap:2px;height:13px}
-#bgmBtn i::before,#bgmBtn i::after,#bgmBtn i u{content:"";width:3px;height:4px;border-radius:2px;background:currentColor;transform-origin:bottom}
-#bgmBtn.on i::before,#bgmBtn.on i::after,#bgmBtn.on i u{height:13px;animation:bgm 1s ease-in-out infinite alternate}
-#bgmBtn.on i u{animation-delay:-.45s}#bgmBtn.on i::after{animation-delay:-.8s}
-@keyframes bgm{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
 </style>
-<button type="button" id="bgmBtn" aria-pressed="false" aria-label="배경 음악"><i aria-hidden="true"><u></u></i><span>음악</span><b>OFF</b></button>
+<button type="button" id="bgmBtn" aria-pressed="false" aria-label="배경 음악" title="음악 켜기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/><g class="cut"><path d="M3 3l18 18" stroke="#fff" stroke-width="4.6"/><path d="M3 3l18 18"/></g></svg></button>
 <audio id="bgm" src="assets/bgm.mp3?v=1" loop preload="none"></audio>
 <script>
 { /* 배경 음악: 직접 만든 피아노곡. 누를 때만 재생하고, 다른 앱이나 탭으로 가면 멈췄다가 돌아오면 이어집니다 */
   const a = document.getElementById('bgm'), b = document.getElementById('bgmBtn'); let want = false;
-  const show = () => { b.classList.toggle('on', want); b.setAttribute('aria-pressed', want); b.querySelector('b').textContent = want ? 'ON' : 'OFF'; };
+  const show = () => { b.classList.toggle('on', want); b.setAttribute('aria-pressed', want); b.title = want ? '음악 끄기' : '음악 켜기'; };
   const play = () => a.play().catch(e => { if (e.name !== 'AbortError') { want = false; show(); } });
   a.volume = .7;
   b.addEventListener('click', () => { want = !want; show(); if (want) play(); else a.pause(); });
