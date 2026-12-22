@@ -34,7 +34,7 @@ section~section::before{content:"";position:absolute;top:0;left:50%;width:min(10
 <script>
 /* 새 버전이 올라오면 저장된 옛 화면 대신 자동으로 새로 불러옵니다. 수정할 때 아래 값과 version.txt를 같이 바꿉니다. */
 {
-  const VER = '20261222zd';
+  const VER = '20261222ze';
   fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
     t = t.trim();
     if (/^[0-9a-z]{6,20}$/.test(t) && t !== VER && new URLSearchParams(location.search).get('v') !== t) location.replace(location.pathname + '?v=' + t + location.hash);
@@ -292,7 +292,7 @@ legend{font-size:15px;font-weight:600;padding:0;margin-bottom:7px}
 <section id="message"><div class="wrap">
   <p class="eyebrow rv">교수님께 한마디</p>
   <h2 class="rv">전하고 싶은 마음을<br>남겨 주세요</h2>
-  <p class="lead rv">감사 인사도, 오래 간직한 추억도, 짧은 응원 한 줄도 좋습니다. 참석이 어려우신 분도 마음을 남겨 주세요.<br>남긴 글은 이 페이지에 함께 보이고, 행사 당일 교수님께 전해 드립니다.</p>
+  <p class="lead rv">감사 인사도, 오래 간직한 추억도, 짧은 응원 한 줄도 좋습니다.<br>참석이 어려우신 분께서도 마음을 남겨 주세요.</p>
   <form id="noteForm" novalidate>
     <label>이름 <span class="opt">예: 홍길동 (박사 2015)</span><input id="n_name" name="name" required></label>
     <label>메시지<textarea id="n_text" name="text" maxlength="500" required></textarea></label>
