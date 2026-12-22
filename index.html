@@ -26,6 +26,16 @@ section{padding:88px 0 0}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
 .rv.on{opacity:1;transform:none}
 </style>
+<script>
+/* 새 버전이 올라오면 저장된 옛 화면 대신 자동으로 새로 불러옵니다. 수정할 때 아래 값과 version.txt를 같이 바꿉니다. */
+{
+  const VER = '20261222b';
+  fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
+    t = t.trim();
+    if (/^[0-9a-z]{6,20}$/.test(t) && t !== VER && new URLSearchParams(location.search).get('v') !== t) location.replace(location.pathname + '?v=' + t + location.hash);
+  }).catch(() => {});
+}
+</script>
 </head>
 <body>
 
