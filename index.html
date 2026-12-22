@@ -86,12 +86,19 @@ section{padding:88px 0 0}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:none;min-height:42px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--sub);font-weight:600;font-size:15px;line-height:1;font-family:inherit;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.gal{margin:18px auto 0;position:relative;max-width:340px}
+.gal{margin:18px auto 0;position:relative;max-width:420px}
 .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:18px;background:var(--tint)}
 .track::-webkit-scrollbar{display:none}
-.track figure{flex:0 0 100%;margin:0;scroll-snap-align:center;aspect-ratio:1/1;overflow:hidden}
-.track img{width:100%;height:100%;object-fit:cover;display:block}
-.empty{aspect-ratio:1/1;display:grid;place-items:center;border-radius:18px;background:var(--tint);color:var(--sub);font-size:14px}
+.track figure{position:relative;flex:0 0 100%;margin:0;scroll-snap-align:center;aspect-ratio:4/3;overflow:hidden}
+.track figure::before{content:"";position:absolute;inset:-20px;background:var(--b) center/cover;filter:blur(16px);opacity:.55}
+.track img{position:relative;width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in}
+.num{position:absolute;right:10px;bottom:10px;padding:4px 10px;border-radius:999px;background:rgba(15,26,48,.62);color:#fff;font-size:13px;line-height:1.3}
+.num:empty{display:none}
+#box{padding:0;border:0;background:none;max-width:100vw;max-height:100dvh;margin:auto}
+#box::backdrop{background:rgba(8,14,28,.9)}
+#box img{display:block;max-width:100vw;max-height:88dvh}
+#box button{display:block;margin:12px auto 0;min-height:44px;padding:0 24px;border:0;border-radius:999px;background:#fff;color:var(--ink);font-family:inherit;font-size:16px;font-weight:600}
+.empty{aspect-ratio:4/3;display:grid;place-items:center;border-radius:18px;background:var(--tint);color:var(--sub);font-size:14px}
 .arrows button{position:absolute;top:calc(50% - 22px);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:var(--ink);font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 #prev{left:8px}#next{right:8px}
 .thumbs{display:flex;gap:8px;margin-top:12px;overflow-x:auto;scrollbar-width:none;padding:2px}
@@ -108,9 +115,10 @@ section{padding:88px 0 0}
   <div class="tabs rv" id="tabs" role="tablist"></div>
   <div class="gal rv" id="gal">
     <div class="track" id="track" tabindex="0" aria-label="사진"></div>
+    <span class="num" id="num"></span>
     <div class="arrows"><button type="button" id="prev" aria-label="이전 사진">‹</button><button type="button" id="next" aria-label="다음 사진">›</button></div>
   </div>
-  <div class="thumbs" id="thumbs" style="max-width:340px;margin-inline:auto"></div>
+  <div class="thumbs" id="thumbs" style="max-width:420px;margin-inline:auto"></div>
 </div></section>
 
 <style>
@@ -231,6 +239,7 @@ footer{margin-top:110px;padding:44px 24px 40px;border-top:1px solid var(--line);
   <p class="host">성균관대학교 최혁렬 교수님 연구실 제자 일동<br>문의 · 이승연, 임홍식</p>
 </footer>
 
+<dialog id="box" aria-label="사진 크게 보기"><img id="boxImg" alt="크게 본 사진"><button type="button">닫기</button></dialog>
 <script>
 {
 /* ===== 설정: 구글폼 연결 후 여기만 채우면 됩니다 ===== */
@@ -310,12 +319,9 @@ $('noteForm').addEventListener('submit', async e => {
 });
 }
 {
-  /* ===== 사진 목록: 카테고리별로 파일과 초점 위치(pos)를 적습니다 ===== */
+  /* ===== 사진 목록: assets/photos/이름.jpg, 미리보기는 assets/photos/t/이름.jpg ===== */
   const GALLERY = [
-    { name: '제자 with 교수님', photos: [
-      { src: 'assets/photos/p1.jpg?v=1', pos: '42% 30%' },
-      { src: 'assets/photos/p2.jpg?v=1', pos: '50% 45%' },
-      { src: 'assets/photos/p3.jpg?v=1', pos: '50% 30%' } ] },
+    { name: '제자 with 교수님', photos: ['a01', 'a02', 'a03', 'a04', 'a05', 'a06', 'a07', 'a08', 'a09', 'a10', 'a11', 'a12', 'a13', 'a14', 'a15', 'a16', 'a17', 'a18', 'a19', 'a20', 'a21', 'a22', 'a23', 'a24', 'a25'] },
     { name: '연구실의 제자들', photos: [] },
     { name: '웃긴 사진', photos: [] }
   ];
@@ -324,6 +330,9 @@ $('noteForm').addEventListener('submit', async e => {
   const track = $('track'), thumbs = $('thumbs'), tabs = $('tabs');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let tab = 0, cur = 0, timer;
+  const box = $('box');
+  track.addEventListener('click', e => { if (e.target.tagName === 'IMG') { $('boxImg').src = e.target.src; box.showModal(); } });
+  box.addEventListener('click', () => { box.close(); restart(); });
   tabs.innerHTML = GALLERY.map((g, i) => `<button type="button" role="tab" aria-selected="${i === 0}">${g.name}</button>`).join('');
   [...tabs.children].forEach((b, i) => b.addEventListener('click', () => show(i)));
   function show(i) {
@@ -331,19 +340,19 @@ $('noteForm').addEventListener('submit', async e => {
     [...tabs.children].forEach((b, j) => b.setAttribute('aria-selected', j === i));
     const ps = GALLERY[i].photos;
     $('gal').querySelector('.arrows').hidden = ps.length < 2;
-    if (!ps.length) { track.innerHTML = '<div class="empty" style="flex:1 0 100%">사진 준비 중입니다</div>'; thumbs.innerHTML = ''; clearInterval(timer); return; }
-    track.innerHTML = ps.map(p => `<figure><img src="${p.src}" alt="" style="object-position:${p.pos || '50% 40%'}" loading="lazy"></figure>`).join('');
-    thumbs.innerHTML = ps.map((p, j) => `<button type="button" aria-label="${j + 1}번째 사진"><img src="${p.src}" alt="" style="object-position:${p.pos || '50% 40%'}" loading="lazy"></button>`).join('');
+    if (!ps.length) { track.innerHTML = '<div class="empty" style="flex:1 0 100%">사진 준비 중입니다</div>'; thumbs.innerHTML = ''; $('num').textContent = ''; clearInterval(timer); return; }
+    track.innerHTML = ps.map((p, j) => `<figure style="--b:url(assets/photos/t/${p}.jpg)"><img src="assets/photos/${p}.jpg" alt="사진 ${j + 1}, 누르면 크게 보기" loading="lazy"></figure>`).join('');
+    thumbs.innerHTML = ps.map((p, j) => `<button type="button" aria-label="${j + 1}번째 사진"><img src="assets/photos/t/${p}.jpg" alt="" loading="lazy"></button>`).join('');
     [...thumbs.children].forEach((b, j) => b.addEventListener('click', () => { go(j); restart(); }));
     track.scrollLeft = 0; mark(); restart();
   }
   const n = () => track.children.length;
-  function go(i) { cur = (i + n()) % n(); track.scrollTo({ left: cur * track.clientWidth, behavior: 'smooth' }); }
+  function go(i) { const to = (i + n()) % n(), far = Math.abs(to - cur) > 1; cur = to; track.scrollTo({ left: cur * track.clientWidth, behavior: far || reduce ? 'instant' : 'smooth' }); }
   function mark() {
-    cur = Math.round(track.scrollLeft / track.clientWidth);
+    cur = Math.round(track.scrollLeft / track.clientWidth); $('num').textContent = GALLERY[tab].photos.length ? `${cur + 1} / ${GALLERY[tab].photos.length}` : '';
     [...thumbs.children].forEach((b, j) => { b.setAttribute('aria-current', j === cur); if (j === cur) thumbs.scrollTo({ left: b.offsetLeft - thumbs.clientWidth / 2 + 29, behavior: 'smooth' }); });
   }
-  function restart() { clearInterval(timer); if (!reduce && n() > 1) timer = setInterval(() => go(cur + 1), 3000); }
+  function restart() { clearInterval(timer); if (!reduce && n() > 1) timer = setInterval(() => { if (!box.open) go(cur + 1); }, 3000); }
   track.addEventListener('scroll', () => { clearTimeout(track._t); track._t = setTimeout(mark, 80); });
   track.addEventListener('touchstart', restart, { passive: true });
   track.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { go(cur - 1); restart(); } if (e.key === 'ArrowRight') { go(cur + 1); restart(); } });
