@@ -144,12 +144,61 @@ section{padding:88px 0 0}
   <p class="copy rv">그 감사한 마음을 전하고, 교수님의 새로운 시작을 함께 응원하고자 합니다. 오랜만에 반가운 얼굴들도 만나실 수 있도록 자리를 마련했으니, 바쁘시더라도 꼭 오셔서 함께해 주세요.</p>
   <dl class="info rv">
     <div><dt>일시</dt><dd>2027년 1월 16일 토요일<small>오후 5시 – 9시</small></dd></div>
-    <div><dt>장소</dt><dd>호텔 삼정<small>서울 강남구 봉은사로 150 · 9호선 언주역 8번 출구 도보 약 5분</small></dd></div>
+    <div><dt>장소</dt><dd>호텔 삼정<small>서울 강남구 봉은사로 150</small></dd></div>
   </dl>
+  <style>
+.map{margin:26px 0 0}
+.map svg{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+.map text{font-family:inherit;font-weight:700;fill:var(--ink)}
+.go{margin-top:34px;display:grid;gap:30px}
+.go h3{margin:0 0 12px;font-size:19px;letter-spacing:-.02em}
+.go ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.go li{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:16px;line-height:1.5;word-break:keep-all}
+.go li.w{grid-template-columns:78px minmax(0,1fr);align-items:start}
+.go li>span:last-child:not(:nth-child(2)){color:var(--sub);font-size:15px}
+.ln{display:inline-block;justify-self:start;padding:3px 9px;border-radius:999px;color:#fff;font-size:13px;font-weight:700;line-height:1.5}
+.go li.w>b{font-size:15px;color:var(--sub);font-weight:600}
+</style>
+<figure class="map rv">
+<svg viewBox="0 0 400 430" role="img" aria-label="호텔 삼정 약도. 봉은사로에서 노보텔 앞 유턴 후 호텔 로비 주차장으로 진입. 호텔 옆 골목 건너편에 강남차여성병원, 제1주차장, 제2주차장이 차례로 있음">
+<rect width="400" height="430" fill="#e4ecf7"/>
+<g fill="#fff"><rect y="42" width="400" height="86"/><rect x="214" y="120" width="42" height="310"/><rect y="334" width="400" height="36"/><path d="M136 120h50v96H0v-28h136z"/></g>
+<rect x="0" y="138" width="126" height="42" fill="#c9d3e2"/>
+<rect x="0" y="222" width="206" height="106" fill="#0f1a30"/>
+<rect x="264" y="136" width="136" height="60" fill="#c9d3e2"/>
+<rect x="264" y="204" width="136" height="124" fill="#5b7fb4"/>
+<rect x="264" y="376" width="136" height="54" fill="#5b7fb4"/>
+<path d="M176 62H42a22 22 0 0 0 0 44H162V178" fill="none" stroke="#e01b2b" stroke-width="4.5" stroke-linejoin="round"/>
+<path d="M151 174h22l-11 18z" fill="#e01b2b"/>
+<g font-size="14"><text x="14" y="29" font-size="16" style="fill:#c81524">노보텔 앞 유턴</text>
+<text x="50" y="89" font-size="13" style="fill:#465066">← 교보타워 사거리</text><text x="212" y="89" font-size="13" style="fill:#465066">봉은사로</text><text x="296" y="89" font-size="13" style="fill:#465066">차병원 사거리 →</text>
+<text x="10" y="207">호텔 로비 주차장</text>
+<text x="103" y="283" text-anchor="middle" font-size="23" style="fill:#fff">호텔 삼정</text>
+<text x="332" y="171" text-anchor="middle" style="fill:#465066">강남차여성병원</text>
+<text x="332" y="263" text-anchor="middle" font-size="17" style="fill:#fff">제1주차장</text><text x="332" y="285" text-anchor="middle" font-size="13" style="fill:#fff">행사 중 무료</text>
+<text x="332" y="401" text-anchor="middle" font-size="17" style="fill:#fff">제2주차장</text><text x="332" y="420" text-anchor="middle" font-size="13" style="fill:#fff">행사 중 무료</text></g>
+</svg></figure>
   <div class="btns rv">
     <a class="btn" href="https://map.naver.com/p/search/%ED%98%B8%ED%85%94%EC%82%BC%EC%A0%95" target="_blank" rel="noopener">네이버 지도</a>
     <a class="btn" href="https://map.kakao.com/link/search/%ED%98%B8%ED%85%94%EC%82%BC%EC%A0%95" target="_blank" rel="noopener">카카오맵</a>
     <button class="btn" id="copyAddr" type="button">주소 복사</button>
+  </div>
+  <div class="go rv">
+    <div><h3>지하철</h3><ul>
+      <li><span class="ln" style="background:#8a6d1c">9호선</span><span>언주역 8번 출구</span><span>도보 3분</span></li>
+      <li><span class="ln" style="background:#008a3a">2호선</span><span>역삼역 6번 출구</span><span>도보 10분</span></li>
+      <li><span class="ln" style="background:#5f6b12">7호선</span><span>학동역 4번 출구</span><span>도보 10분</span></li>
+      <li><span class="ln" style="background:#c4122f">신분당선</span><span>신논현역 4번 출구</span><span>도보 약 10분</span></li>
+    </ul></div>
+    <div><h3>버스</h3><ul>
+      <li class="w"><b>일반</b><span>241번, 361번 · 삼정호텔 하차</span></li>
+      <li class="w"><b>공항</b><span>K 리무진 6703번 · 삼정호텔 하차</span></li>
+    </ul></div>
+    <div><h3>주차</h3><ul>
+      <li class="w"><b>무료</b><span>제1·제2주차장 (행사 시간 내)</span></li>
+      <li class="w"><b>발렛</b><span>10,000원 · 로비 주차장 한정<br>오전 7시 ~ 오후 8시 이용 가능</span></li>
+      <li class="w"><b>문의</b><span>호텔 회계팀 <a href="tel:02-6916-0216" style="color:inherit">02-6916-0216</a></span></li>
+    </ul></div>
   </div>
 </div></section>
 
@@ -323,9 +372,8 @@ $('noteForm').addEventListener('submit', async e => {
 {
   /* ===== 사진 목록: assets/photos/이름.jpg, 미리보기는 assets/photos/t/이름.jpg ===== */
   const GALLERY = [
-    { name: '제자 with 교수님', photos: ['a01', 'a02', 'a06', 'a07', 'a09', 'a10', 'a12', 'a14', 'a15', 'a16', 'a17', 'a18', 'a19', 'a20', 'a21', 'a22', 'a23', 'a24', 'a25'] },
-    { name: '연구실의 제자들', photos: [] },
-    { name: '웃긴 사진', photos: [] }
+    { name: '교수님과 제자들', photos: ['a01', 'a02', 'a06', 'a07', 'a09', 'a10', 'a12', 'a14', 'a15', 'a16', 'a17', 'a18', 'a19', 'a20', 'a21', 'a22', 'a23', 'a24', 'a25'] },
+    { name: '연구실 Daily report', photos: [] }
   ];
   /* ================================================================ */
   const $ = id => document.getElementById(id);
