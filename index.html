@@ -92,7 +92,7 @@ section{padding:88px 0 0}
 .track::-webkit-scrollbar{display:none}
 .track figure{position:relative;flex:0 0 100%;margin:0;scroll-snap-align:center;aspect-ratio:4/3;overflow:hidden}
 .track figure::before{content:"";position:absolute;inset:-20px;background:var(--b) center/cover;filter:blur(16px);opacity:.55}
-.track img{position:relative;width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in}
+.track img,.track video{position:relative;width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in}
 .num{position:absolute;right:10px;bottom:10px;padding:4px 10px;border-radius:999px;background:rgba(15,26,48,.62);color:#fff;font-size:13px;line-height:1.3}
 .num:empty{display:none}
 #box{padding:0;border:0;background:none;max-width:100vw;max-height:100dvh;margin:auto}
@@ -372,9 +372,9 @@ $('noteForm').addEventListener('submit', async e => {
 {
   /* ===== 사진 목록: assets/photos/이름.jpg, 미리보기는 assets/photos/t/이름.jpg ===== */
   const GALLERY = [
-    { name: '교수님과 제자들', photos: ['a01', 'a02', 'a06', 'a07', 'a09', 'a10', 'a12', 'a14', 'a15', 'a16', 'a17', 'a18', 'a19', 'a20', 'a21', 'a22', 'a23', 'a24', 'a25', 'a26', 'a27', 'a28', 'a29', 'a30'] },
-    { name: '연구실 Daily report', photos: [] },
-    { name: '휴식 시간', photos: [] }
+    { name: '교수님과 제자들', photos: ['a01', 'a02', 'a06', 'a07', 'a09', 'a10', 'a12', 'a14', 'a15', 'a16', 'a17', 'a18', 'a19', 'a20', 'a21', 'a22', 'a23', 'a24', 'a25', 'a26', 'a27', 'a28', 'a29', 'a31'] },
+    { name: '연구실 Daily report', photos: ['d01', 'd02', 'd03', 'd04', 'd05', 'd06', 'd07', 'd08', 'd09', 'd10', 'd11', 'd12', 'd13', 'd14', 'd15', 'd16', 'd17', 'd18', 'd19', 'd20', 'd21', 'd22', 'd23', 'd24', 'd25', 'd26', 'd27', 'd28', 'd29', 'd30', 'd31', 'd32'] },
+    { name: '휴식 시간', photos: ['r01', 'r02', 'r03', 'r04', 'a30', 'r06', 'r07', 'r08', 'r09', 'r10', 'r11', 'r12', 'r13', 'r14.mp4', 'r15'] }
   ];
   /* ================================================================ */
   const $ = id => document.getElementById(id);
@@ -392,8 +392,12 @@ $('noteForm').addEventListener('submit', async e => {
     const ps = GALLERY[i].photos;
     $('gal').querySelector('.arrows').hidden = ps.length < 2;
     if (!ps.length) { track.innerHTML = '<div class="empty" style="flex:1 0 100%">사진 준비 중입니다</div>'; thumbs.innerHTML = ''; $('num').textContent = ''; clearInterval(timer); return; }
-    track.innerHTML = ps.map((p, j) => `<figure style="--b:url(assets/photos/t/${p}.jpg)"><img src="assets/photos/${p}.jpg" alt="사진 ${j + 1}, 누르면 크게 보기" loading="lazy"></figure>`).join('');
-    thumbs.innerHTML = ps.map((p, j) => `<button type="button" aria-label="${j + 1}번째 사진"><img src="assets/photos/t/${p}.jpg" alt="" loading="lazy"></button>`).join('');
+    track.innerHTML = ps.map((p, j) => { const b = p.replace('.mp4', ''), v = p !== b;
+      return `<figure style="--b:url(assets/photos/t/${b}.jpg)">` + (v
+        ? `<video src="assets/photos/${b}.mp4" poster="assets/photos/${b}.jpg" muted loop autoplay playsinline aria-label="영상 ${j + 1}"></video>`
+        : `<img src="assets/photos/${b}.jpg" alt="사진 ${j + 1}, 누르면 크게 보기" loading="lazy">`) + '</figure>'; }).join('');
+    track.querySelectorAll('video').forEach(v => { v.muted = true; const q = v.play(); if (q) q.catch(() => {}); });
+    thumbs.innerHTML = ps.map((p, j) => `<button type="button" aria-label="${j + 1}번째 사진"><img src="assets/photos/t/${p.replace('.mp4', '')}.jpg" alt="" loading="lazy"></button>`).join('');
     [...thumbs.children].forEach((b, j) => b.addEventListener('click', () => { go(j); restart(); }));
     track.scrollLeft = 0; mark(); restart();
   }
