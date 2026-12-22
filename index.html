@@ -65,8 +65,21 @@ section{padding:88px 0 0}
     <div class="portrait"><img src="assets/prof-main.png?v=3" alt="최혁렬 교수님"></div>
     <div class="side r"><p class="w"><span class="serif">next</span><span class="red">CHOI</span>s</p><p class="k"><b>그 뒤를 이을<br>제자들</b></p></div>
   </div>
-  <a class="cue" href="#photos">아래로 ↓</a>
+  <a class="cue" href="#intro">아래로 ↓</a>
 </header>
+
+<style>
+#intro{padding-top:56px}
+#intro .big{font-size:clamp(22px,6.2vw,28px);font-weight:800;line-height:1.45;letter-spacing:-.03em;margin:0 0 18px;word-break:keep-all}
+.copy{font-size:17px;line-height:1.85;margin:0 0 16px;word-break:keep-all}
+.copy:last-child{margin-bottom:0}
+.lead{word-break:keep-all}
+</style>
+<section id="intro"><div class="wrap">
+  <p class="big rv">한 사람의 선택이<br>많은 제자들의 길이 되었습니다</p>
+  <p class="copy rv">‘The Next CHOIce’에는 두 가지 뜻을 담았습니다. 하나는 교수님께서 맞이하실 <b>새로운 선택</b>, 또 하나는 그 뒤를 이어갈 <b>제자들</b>입니다.</p>
+  <p class="copy rv">은퇴는 마침표가 아니라, 교수님과 제자들이 함께 여는 다음 장이라고 믿습니다.</p>
+</div></section>
 
 <style>
 .tabs{display:flex;gap:6px;margin-top:24px;overflow-x:auto;scrollbar-width:none}
@@ -91,6 +104,7 @@ section{padding:88px 0 0}
 <section id="photos"><div class="wrap">
   <p class="eyebrow rv">기억 속의 교수님</p>
   <h2 class="rv">함께한 순간들</h2>
+  <p class="lead rv">연구실에서, 학회장에서, 그리고 평범한 하루 속에서.<br>교수님과 함께한 시간을 모았습니다.</p>
   <div class="tabs rv" id="tabs" role="tablist"></div>
   <div class="gal rv" id="gal">
     <div class="track" id="track" tabindex="0" aria-label="사진"></div>
@@ -115,7 +129,9 @@ section{padding:88px 0 0}
 <section id="info"><div class="wrap">
   <p class="eyebrow rv">초대의 글</p>
   <h2 class="rv">감사의 마음을 모아<br>자리를 마련했습니다</h2>
-  <p class="letter rv">오랜 시간 연구실을 이끌어 주시고 제자들의 길을 밝혀 주신 최혁렬 교수님께서 은퇴를 맞이하십니다. 교수님의 새로운 시작을 함께 응원하고, 그 가르침을 이어갈 제자들이 한자리에 모여 감사의 마음을 전하고자 합니다. 바쁘시더라도 꼭 오셔서 자리를 빛내 주세요.</p>
+  <p class="copy rv">오랜 시간 연구실을 이끌며 제자들의 길을 밝혀 주신 최혁렬 교수님께서 은퇴를 맞이하십니다.</p>
+  <p class="copy rv">교수님께 배운 것은 로봇만이 아니었습니다. 문제를 끝까지 붙드는 태도와 스스로 답을 찾는 힘은 지금도 저희 각자의 자리에 남아 있습니다.</p>
+  <p class="copy rv">그 감사한 마음을 전하고, 교수님의 새로운 시작을 함께 응원하고자 합니다. 오랜만에 반가운 얼굴들도 만나실 수 있도록 자리를 마련했으니, 바쁘시더라도 꼭 오셔서 함께해 주세요.</p>
   <dl class="info rv">
     <div><dt>일시</dt><dd>2027년 1월 16일 토요일<small>오후 5시 – 9시</small></dd></div>
     <div><dt>장소</dt><dd>호텔 삼정<small>서울 강남구 봉은사로 150 · 9호선 언주역 8번 출구 도보 약 5분</small></dd></div>
@@ -148,7 +164,7 @@ legend{font-size:15px;font-weight:600;padding:0;margin-bottom:7px}
 <section id="rsvp"><div class="wrap">
   <p class="eyebrow rv">참석 회신</p>
   <h2 class="rv">함께해 주실 수 있나요?</h2>
-  <p class="lead rv">준비를 위해 <b style="color:var(--ink)">1월 9일(토)</b>까지 알려 주세요.</p>
+  <p class="lead rv">준비를 위해 <b style="color:var(--ink)">1월 9일(토)</b>까지 알려 주세요.<br>아직 일정이 확실하지 않으시면 ‘미정’으로 남겨 주셔도 괜찮습니다.</p>
   <form id="rsvpForm" novalidate>
     <label>성함<input id="r_name" name="name" required autocomplete="name"></label>
     <label>졸업 구분·연도 <span class="opt">예: 박사 2026 / 석사 2015</span><input id="r_grad" name="grad"></label>
@@ -182,7 +198,7 @@ legend{font-size:15px;font-weight:600;padding:0;margin-bottom:7px}
 <section id="message"><div class="wrap">
   <p class="eyebrow rv">교수님께 한마디</p>
   <h2 class="rv">전하고 싶은 마음을<br>남겨 주세요</h2>
-  <p class="lead rv">남긴 글은 이 페이지에 함께 보이고, 행사 당일 교수님께 전해 드립니다.</p>
+  <p class="lead rv">감사 인사도, 오래 간직한 추억도, 짧은 응원 한 줄도 좋습니다. 참석이 어려우신 분도 마음을 남겨 주세요.<br>남긴 글은 이 페이지에 함께 보이고, 행사 당일 교수님께 전해 드립니다.</p>
   <form id="noteForm" novalidate>
     <label>이름 <span class="opt">예: 홍길동 (박사 2015)</span><input id="n_name" name="name" required></label>
     <label>메시지<textarea id="n_text" name="text" maxlength="500" required></textarea></label>
@@ -204,6 +220,7 @@ footer{margin-top:110px;padding:44px 24px 40px;border-top:1px solid var(--line);
 .host{font-size:13px;color:var(--sub);margin:30px 0 0}
 </style>
 <footer>
+  <p class="copy" style="font-weight:700;margin-bottom:34px">교수님, 그동안 감사했습니다.<br>교수님의 다음 걸음을 늘 응원하겠습니다.</p>
   <p class="end"><span class="serif">The Next</span> <span class="red">CHOI</span>ce</p>
   <div class="logos">
     <img class="s" src="assets/logo-skku.png?v=3" alt="성균관대학교">
