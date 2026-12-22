@@ -34,7 +34,7 @@ section~section::before{content:"";position:absolute;top:0;left:50%;width:min(10
 <script>
 /* 새 버전이 올라오면 저장된 옛 화면 대신 자동으로 새로 불러옵니다. 수정할 때 아래 값과 version.txt를 같이 바꿉니다. */
 {
-  const VER = '20261222s';
+  const VER = '20261222t';
   fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
     t = t.trim();
     if (/^[0-9a-z]{6,20}$/.test(t) && t !== VER && new URLSearchParams(location.search).get('v') !== t) location.replace(location.pathname + '?v=' + t + location.hash);
@@ -324,9 +324,11 @@ legend{font-size:15px;font-weight:600;padding:0;margin-bottom:7px}
 footer{margin-top:110px;padding:44px 24px 40px;border-top:1px solid var(--line);text-align:center}
 .end{font-size:clamp(24px,7vw,30px);font-weight:900;letter-spacing:-.03em;line-height:1;margin:0}
 .end .serif{font-weight:500;letter-spacing:0}
-.logos{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:22px 28px;margin:36px auto 0;max-width:520px;opacity:.4}
-.logos img{height:30px;width:auto;filter:invert(1)}
-.logos img.s{height:38px}
+.logos{display:grid;grid-template-columns:repeat(2,112px);justify-content:center;place-items:center;gap:24px 36px;margin:36px auto 0}
+@media(min-width:600px){.logos{grid-template-columns:repeat(4,auto);gap:36px}}
+.logos img{height:33px;width:auto;filter:invert(1);opacity:.42}
+.logos img.s{height:54px;opacity:.62}
+.logos img.a{height:26px}
 .host{font-size:13px;color:var(--sub);margin:30px 0 0}
 </style>
 <footer>
@@ -336,7 +338,7 @@ footer{margin-top:110px;padding:44px 24px 40px;border-top:1px solid var(--line);
     <img class="s" src="assets/logo-skku.png?v=3" alt="성균관대학교">
     <img src="assets/logo-irms.png?v=3" alt="IRMS Lab">
     <img src="assets/logo-ri.png?v=3" alt="Robotics Innovatory">
-    <img src="assets/logo-aidin.png?v=3" alt="AIDIN ROBOTICS">
+    <img class="a" src="assets/logo-aidin.png?v=3" alt="AIDIN ROBOTICS">
   </div>
   <p class="host">성균관대학교 최혁렬 교수님 연구실 제자 일동</p>
 </footer>
