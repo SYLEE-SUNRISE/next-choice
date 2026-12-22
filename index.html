@@ -25,6 +25,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Pretendard,-a
 .eyebrow{font-size:15px;font-weight:700;color:var(--sub);letter-spacing:.04em;margin:0 0 14px}
 h2{font-size:30px;line-height:1.25;letter-spacing:-.03em;margin:0 0 14px;font-weight:800}
 section{padding:88px 0 0}
+section~section{position:relative;margin-top:68px;padding-top:68px}
+section~section::before{content:"";position:absolute;top:0;left:50%;width:min(100% - 48px,512px);height:1px;transform:translateX(-50%);background:var(--line)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
 .rv.on{opacity:1;transform:none}
@@ -32,7 +34,7 @@ section{padding:88px 0 0}
 <script>
 /* 새 버전이 올라오면 저장된 옛 화면 대신 자동으로 새로 불러옵니다. 수정할 때 아래 값과 version.txt를 같이 바꿉니다. */
 {
-  const VER = '20261222d';
+  const VER = '20261222e';
   fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
     t = t.trim();
     if (/^[0-9a-z]{6,20}$/.test(t) && t !== VER && new URLSearchParams(location.search).get('v') !== t) location.replace(location.pathname + '?v=' + t + location.hash);
