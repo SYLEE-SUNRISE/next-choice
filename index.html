@@ -34,7 +34,7 @@ section~section::before{content:"";position:absolute;top:0;left:50%;width:min(10
 <script>
 /* 새 버전이 올라오면 저장된 옛 화면 대신 자동으로 새로 불러옵니다. 수정할 때 아래 값과 version.txt를 같이 바꿉니다. */
 {
-  const VER = '20261222r';
+  const VER = '20261222s';
   fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
     t = t.trim();
     if (/^[0-9a-z]{6,20}$/.test(t) && t !== VER && new URLSearchParams(location.search).get('v') !== t) location.replace(location.pathname + '?v=' + t + location.hash);
@@ -288,12 +288,12 @@ legend{font-size:15px;font-weight:600;padding:0;margin-bottom:7px}
 </div></section>
 
 <style>
-.drop{display:grid;place-items:center;align-content:center;gap:6px;min-height:190px;padding:20px;border:1.5px dashed #a9b8cf;border-radius:14px;background:#f6f9fe;text-align:center;cursor:pointer;font-weight:600;font-size:16px}
+.drop{display:grid;place-items:center;align-content:center;gap:6px;min-height:100px;padding:16px;border:1.5px dashed #a9b8cf;border-radius:14px;background:#f6f9fe;text-align:center;cursor:pointer;font-weight:600;font-size:16px}
 .drop small{font-weight:400;font-size:14px;color:var(--sub)}
 .drop.over{border-color:var(--green);background:#eef8f1}
 .drop:focus-within{outline:2px solid var(--green);outline-offset:2px}
 .drop input{position:absolute;width:1px;height:1px;opacity:0;padding:0}
-.drop.has{min-height:110px}
+.drop.has{min-height:84px}
 .picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
 .picks:empty{display:none}
 .picks div{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#eef1f6}
