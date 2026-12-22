@@ -34,7 +34,7 @@ section~section::before{content:"";position:absolute;top:0;left:50%;width:min(10
 <script>
 /* 새 버전이 올라오면 저장된 옛 화면 대신 자동으로 새로 불러옵니다. 수정할 때 아래 값과 version.txt를 같이 바꿉니다. */
 {
-  const VER = '20261222o';
+  const VER = '20261222p';
   fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
     t = t.trim();
     if (/^[0-9a-z]{6,20}$/.test(t) && t !== VER && new URLSearchParams(location.search).get('v') !== t) location.replace(location.pathname + '?v=' + t + location.hash);
@@ -288,25 +288,32 @@ legend{font-size:15px;font-weight:600;padding:0;margin-bottom:7px}
 </div></section>
 
 <style>
-.drop{display:grid;place-items:center;gap:6px;min-height:190px;padding:20px;border:1.5px dashed #a9b8cf;border-radius:14px;background:#f6f9fe;text-align:center;cursor:pointer;font-weight:600;font-size:16px}
+.drop{display:grid;place-items:center;align-content:center;gap:6px;min-height:190px;padding:20px;border:1.5px dashed #a9b8cf;border-radius:14px;background:#f6f9fe;text-align:center;cursor:pointer;font-weight:600;font-size:16px}
 .drop small{font-weight:400;font-size:14px;color:var(--sub)}
 .drop.over{border-color:var(--green);background:#eef8f1}
 .drop:focus-within{outline:2px solid var(--green);outline-offset:2px}
 .drop input{position:absolute;width:1px;height:1px;opacity:0;padding:0}
-.drop img[hidden]{display:none!important}
-.drop img{max-width:150px;max-height:190px;border-radius:10px;display:block}
+.drop.has{min-height:110px}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.picks:empty{display:none}
+.picks div{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#eef1f6}
+.picks img{width:100%;height:100%;object-fit:cover;display:block}
+.picks button{position:absolute;top:0;right:0;width:40px;height:40px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.picks button::before{content:"×";width:26px;height:26px;border-radius:50%;background:rgba(15,25,45,.78);color:#fff;font:600 18px/25px sans-serif;text-align:center}
+.picks button:disabled{visibility:hidden}
 .fld{display:grid;gap:7px;font-size:15px;font-weight:600}
 .msg.ok{color:var(--green)}
 </style>
 <section id="idphoto"><div class="wrap">
-  <p class="eyebrow">졸업생 증명사진</p>
-  <h2>증명사진을 보내 주세요</h2>
-  <p class="lead">정년퇴임 기념식 준비를 위해 졸업생 여러분의 증명사진을 모으고 있습니다.<br>보내 주신 사진은 이 페이지에 공개되지 않고, 행사 준비에만 사용합니다.</p>
+  <p class="eyebrow">사진 모으기</p>
+  <h2>졸업생 증명사진과<br>추억사진을 받고 있습니다</h2>
+  <p class="lead">증명사진과 교수님과의 추억이 담긴 사진을 함께 보내 주세요.<br>보내 주신 사진은 이 페이지에 공개되지 않고, 행사 준비에만 사용합니다.</p>
   <form id="photoForm" novalidate>
     <label>이름<input id="p_name" name="name" required autocomplete="name"></label>
     <label>졸업 구분, 연도 <span class="opt">예: 박사 2026 / 석사 2015</span><input id="p_grad" name="grad"></label>
     <div class="fld"><span id="p_lab">사진</span>
-      <label class="drop" id="drop"><input type="file" id="p_file" accept="image/jpeg,image/png" aria-labelledby="p_lab p_hint"><img id="p_prev" alt="선택한 사진 미리보기" hidden><span id="p_hint">눌러서 사진 고르기</span><small id="p_sub">JPG, PNG 파일 한 장</small></label>
+      <label class="drop" id="drop"><input type="file" id="p_file" accept="image/jpeg,image/png" multiple aria-labelledby="p_lab p_hint"><span id="p_hint">눌러서 사진 고르기</span><small id="p_sub">여러 장을 한 번에 고를 수 있습니다 (JPG, PNG)</small></label>
+      <div class="picks" id="picks"></div>
     </div>
     <button class="btn primary" type="submit">사진 보내기</button>
     <p class="msg" id="photoMsg" role="status"></p>
@@ -399,29 +406,47 @@ async function loadNotes() {
 }
 loadNotes();
 
-/* 증명사진 보내기 */
-let photo = null, prevUrl = '';
+/* 증명사진, 추억사진 보내기 (여러 장) */
+const PICK_MAX = 30;
+let picks = [], sending = false; // picks: {f, url}
 const pmsg = (t, ok) => { $('photoMsg').textContent = t; $('photoMsg').className = ok ? 'msg ok' : 'msg'; };
-function setPhoto(f) {
-  if (prevUrl) URL.revokeObjectURL(prevUrl);
-  prevUrl = ''; photo = null; $('p_prev').hidden = true;
-  $('p_hint').textContent = '눌러서 사진 고르기';
-  $('p_sub').textContent = matchMedia('(hover:hover) and (pointer:fine)').matches ? '여기로 끌어다 놓아도 됩니다 (JPG, PNG 한 장)' : 'JPG, PNG 파일 한 장';
-  if (!f) return;
-  if (!/^image\/(jpeg|png)$/.test(f.type)) { pmsg('JPG 또는 PNG 사진만 보낼 수 있습니다.'); return; }
-  if (f.size > 40 * 1024 * 1024) { pmsg('사진 용량이 너무 큽니다. 40MB 이하로 골라 주세요.'); return; }
-  photo = f; prevUrl = URL.createObjectURL(f); $('p_prev').src = prevUrl; $('p_prev').hidden = false;
-  $('p_hint').textContent = '다른 사진으로 바꾸기'; $('p_sub').textContent = f.name; pmsg('');
+function drawPicks() {
+  const n = picks.length;
+  $('drop').classList.toggle('has', n > 0);
+  $('p_hint').textContent = n ? '사진 더 고르기' : '눌러서 사진 고르기';
+  $('p_sub').textContent = n ? `${n}장 선택했습니다` : matchMedia('(hover:hover) and (pointer:fine)').matches ? '여러 장을 한 번에 고르거나 끌어다 놓을 수 있습니다 (JPG, PNG)' : '여러 장을 한 번에 고를 수 있습니다 (JPG, PNG)';
+  $('photoForm').querySelector('button[type=submit]').textContent = n > 1 ? `사진 ${n}장 보내기` : '사진 보내기';
+  $('picks').replaceChildren(...picks.map((p, i) => {
+    const d = document.createElement('div'), im = new Image(), x = document.createElement('button');
+    im.src = p.url; im.alt = `고른 사진 ${i + 1}`;
+    x.type = 'button'; x.disabled = sending; x.setAttribute('aria-label', `고른 사진 ${i + 1} 빼기`);
+    x.onclick = () => { drop_(p); drawPicks(); pmsg(''); };
+    d.append(im, x); return d;
+  }));
 }
-setPhoto(null);
-$('p_file').addEventListener('change', e => { if (e.target.files[0]) setPhoto(e.target.files[0]); e.target.value = ''; });
+const drop_ = p => { URL.revokeObjectURL(p.url); picks = picks.filter(q => q !== p); };
+function addPhotos(files) {
+  if (sending) return;
+  let bad = 0, big = 0, over = 0;
+  for (const f of files) {
+    if (!/^image\/(jpeg|png)$/.test(f.type)) { bad++; continue; }
+    if (f.size > 40 * 1024 * 1024) { big++; continue; }
+    if (picks.some(p => p.f.name === f.name && p.f.size === f.size && p.f.lastModified === f.lastModified)) continue;
+    if (picks.length >= PICK_MAX) { over++; continue; }
+    picks.push({ f, url: URL.createObjectURL(f) });
+  }
+  drawPicks();
+  pmsg([bad && `JPG, PNG가 아닌 파일 ${bad}개는 뺐습니다.`, big && `40MB가 넘는 사진 ${big}장은 뺐습니다.`, over && `한 번에 ${PICK_MAX}장까지 보낼 수 있어 ${over}장은 뺐습니다. 나머지는 보낸 뒤에 다시 골라 주세요.`].filter(Boolean).join(' '));
+}
+drawPicks();
+$('p_file').addEventListener('change', e => { addPhotos([...e.target.files]); e.target.value = ''; });
 for (const t of ['dragenter', 'dragover']) $('drop').addEventListener(t, e => { e.preventDefault(); $('drop').classList.add('over'); });
 for (const t of ['dragleave', 'drop']) $('drop').addEventListener(t, e => { e.preventDefault(); $('drop').classList.remove('over'); });
-$('drop').addEventListener('drop', e => { if (e.dataTransfer.files[0]) setPhoto(e.dataTransfer.files[0]); });
+$('drop').addEventListener('drop', e => addPhotos([...e.dataTransfer.files]));
 // 8MB 이하는 원본 그대로, 더 크면 긴 변 3000px로 줄여서 보냅니다
-async function photoBlob(f) {
+async function photoBlob({ f, url }) {
   if (f.size <= 8 * 1024 * 1024) return f;
-  const im = new Image(); im.src = prevUrl; await im.decode();
+  const im = new Image(); im.src = url; await im.decode();
   const k = Math.min(1, 3000 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
   c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
   const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
@@ -432,15 +457,22 @@ $('photoForm').addEventListener('submit', async e => {
   e.preventDefault();
   const name = $('p_name').value.trim(), grad = $('p_grad').value.trim();
   if (!name) { pmsg('이름을 입력해 주세요.'); return; }
-  if (!photo) { pmsg('사진을 골라 주세요.'); return; }
-  const btn = e.target.querySelector('button[type=submit]'); btn.disabled = true; pmsg('사진을 보내는 중입니다. 잠시만 기다려 주세요.', true);
-  try {
-    const data = await b64(await photoBlob(photo));
-    const r = await (await fetch(CONFIG.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'photo', name, grad, data }) })).json();
-    if (!r.ok || r.saved !== 'photo') throw new Error('save');
-    e.target.reset(); setPhoto(null); pmsg(`${name}님, 사진을 잘 받았습니다. 감사합니다!`, true);
-  } catch { pmsg('사진을 보내지 못했습니다. 잠시 후 다시 시도해 주세요.'); }
-  btn.disabled = false;
+  if (!picks.length) { pmsg('사진을 골라 주세요.'); return; }
+  const btn = e.target.querySelector('button[type=submit]'), all = [...picks]; let done = 0;
+  btn.disabled = true; $('p_file').disabled = true; sending = true; drawPicks();
+  // 한 장씩 차례로 보내고, 보낸 사진은 목록에서 뺍니다. 실패한 사진만 남아 다시 보낼 수 있습니다
+  for (const [i, p] of all.entries()) {
+    pmsg(all.length > 1 ? `사진을 보내는 중입니다 (${i + 1} / ${all.length}). 화면을 닫지 말아 주세요.` : '사진을 보내는 중입니다. 잠시만 기다려 주세요.', true);
+    try {
+      const data = await b64(await photoBlob(p));
+      const r = await (await fetch(CONFIG.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'photo', name, grad, data }) })).json();
+      if (!r.ok || r.saved !== 'photo') throw new Error('save');
+      done++; drop_(p); drawPicks();
+    } catch {}
+  }
+  sending = false; btn.disabled = false; $('p_file').disabled = false; drawPicks();
+  if (!picks.length) { e.target.reset(); pmsg(`${name}님, 사진 ${done}장을 잘 받았습니다. 감사합니다!`, true); }
+  else pmsg((done ? `${done}장은 잘 받았고, ` : '') + `${picks.length}장은 보내지 못했습니다. 남은 사진을 다시 보내 주세요.`);
 });
 
 $('noteForm').addEventListener('submit', async e => {
