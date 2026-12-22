@@ -34,7 +34,7 @@ section~section::before{content:"";position:absolute;top:0;left:50%;width:min(10
 <script>
 /* 새 버전이 올라오면 저장된 옛 화면 대신 자동으로 새로 불러옵니다. 수정할 때 아래 값과 version.txt를 같이 바꿉니다. */
 {
-  const VER = '20261222n';
+  const VER = '20261222o';
   fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
     t = t.trim();
     if (/^[0-9a-z]{6,20}$/.test(t) && t !== VER && new URLSearchParams(location.search).get('v') !== t) location.replace(location.pathname + '?v=' + t + location.hash);
@@ -298,7 +298,7 @@ legend{font-size:15px;font-weight:600;padding:0;margin-bottom:7px}
 .fld{display:grid;gap:7px;font-size:15px;font-weight:600}
 .msg.ok{color:var(--green)}
 </style>
-<section id="idphoto" hidden><div class="wrap">
+<section id="idphoto"><div class="wrap">
   <p class="eyebrow">졸업생 증명사진</p>
   <h2>증명사진을 보내 주세요</h2>
   <p class="lead">정년퇴임 기념식 준비를 위해 졸업생 여러분의 증명사진을 모으고 있습니다.<br>보내 주신 사진은 이 페이지에 공개되지 않고, 행사 준비에만 사용합니다.</p>
@@ -394,7 +394,6 @@ async function loadNotes() {
   try {
     const d = await (await fetch(CONFIG.api + '?t=' + Date.now())).json();
     notes = Array.isArray(d.notes) ? d.notes : [];
-    $('idphoto').hidden = d.photo !== true; // 사진 저장 기능이 배포된 뒤에만 보입니다
     render(notes, false);
   } catch { $('count').textContent = ''; render([], false); }
 }
