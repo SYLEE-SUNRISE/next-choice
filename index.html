@@ -34,7 +34,7 @@ section~section::before{content:"";position:absolute;top:0;left:50%;width:min(10
 <script>
 /* 새 버전이 올라오면 저장된 옛 화면 대신 자동으로 새로 불러옵니다. 수정할 때 아래 값과 version.txt를 같이 바꿉니다. */
 {
-  const VER = '20261222zf';
+  const VER = '20261222zg';
   fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
     t = t.trim();
     if (/^[0-9a-z]{6,20}$/.test(t) && t !== VER && new URLSearchParams(location.search).get('v') !== t) location.replace(location.pathname + '?v=' + t + location.hash);
@@ -369,13 +369,14 @@ footer{margin-top:110px;padding:44px 24px 40px;border-top:1px solid var(--line);
 #bgmBtn:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 </style>
 <button type="button" id="bgmBtn" aria-pressed="false" aria-label="배경 음악" title="음악 켜기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/><g class="cut"><path d="M3 3l18 18" stroke="#fff" stroke-width="4.6"/><path d="M3 3l18 18"/></g></svg></button>
-<audio id="bgm" src="assets/bgm.mp3?v=6" loop preload="none"></audio>
+<!-- 배경 음악 피아노 음색: Salamander Grand Piano, Alexander Holm, CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ -->
+<audio id="bgm" src="assets/bgm.mp3?v=7" loop preload="none"></audio>
 <script>
-{ /* 배경 음악(직접 만든 관현악곡): 기본은 켜짐. 자동 재생이 막힌 브라우저에서는 화면을 처음 누를 때 시작합니다. 직접 끄면 그 창에서는 계속 꺼져 있습니다 */
+{ /* 배경 음악(직접 만든 피아노곡): 기본은 켜짐. 자동 재생이 막힌 브라우저에서는 화면을 처음 누를 때 시작합니다. 직접 끄면 그 창에서는 계속 꺼져 있습니다 */
   const a = document.getElementById('bgm'), b = document.getElementById('bgmBtn'), EV = ['click', 'touchend', 'pointerup', 'keydown'];
   let want = true; try { want = sessionStorage.getItem('bgm') !== 'off'; } catch {}
   const save = () => { try { sessionStorage.setItem('bgm', want ? 'on' : 'off'); } catch {} };
-  const show = () => { b.classList.toggle('on', want); b.setAttribute('aria-pressed', want); b.title = want ? '음악 끄기' : '음악 켜기'; };
+  const show = () => { b.classList.toggle('on', want); b.setAttribute('aria-pressed', want); b.title = (want ? '음악 끄기' : '음악 켜기') + '\n피아노 음색: Salamander Grand Piano, Alexander Holm (CC BY 3.0)'; };
   const play = () => a.play().then(off).catch(() => {});
   const first = e => { if (want && a.paused && !b.contains(e.target)) play(); };
   const off = () => EV.forEach(t => document.removeEventListener(t, first, true));
