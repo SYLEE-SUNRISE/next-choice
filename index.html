@@ -34,7 +34,7 @@ section~section::before{content:"";position:absolute;top:0;left:50%;width:min(10
 <script>
 /* 새 버전이 올라오면 저장된 옛 화면 대신 자동으로 새로 불러옵니다. 수정할 때 아래 값과 version.txt를 같이 바꿉니다. */
 {
-  const VER = '20261222q';
+  const VER = '20261222r';
   fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
     t = t.trim();
     if (/^[0-9a-z]{6,20}$/.test(t) && t !== VER && new URLSearchParams(location.search).get('v') !== t) location.replace(location.pathname + '?v=' + t + location.hash);
@@ -307,7 +307,7 @@ legend{font-size:15px;font-weight:600;padding:0;margin-bottom:7px}
 <section id="idphoto"><div class="wrap">
   <p class="eyebrow">사진 모으기</p>
   <h2>졸업생 증명사진과<br>추억사진을 받고 있습니다</h2>
-  <p class="lead">증명사진과 교수님과의 추억이 담긴 사진을 함께 보내 주세요.<br>보내 주신 사진은 이 페이지에 공개되지 않고, 행사 준비에만 사용합니다.</p>
+  <p class="lead">증명사진과 교수님과의 추억이 담긴 사진을 함께 보내 주세요.<br>보내 주신 사진은 행사 준비에만 사용됩니다.</p>
   <form id="photoForm" novalidate>
     <label>이름<input id="p_name" name="name" required autocomplete="name"></label>
     <label>졸업 구분, 연도 <span class="opt">예: 박사 2026 / 석사 2015</span><input id="p_grad" name="grad"></label>
@@ -460,16 +460,21 @@ $('photoForm').addEventListener('submit', async e => {
   if (!picks.length) { pmsg('사진을 골라 주세요.'); return; }
   const btn = e.target.querySelector('button[type=submit]'), all = [...picks]; let done = 0;
   btn.disabled = true; $('p_file').disabled = true; sending = true; drawPicks();
-  // 한 장씩 차례로 보내고, 보낸 사진은 목록에서 뺍니다. 실패한 사진만 남아 다시 보낼 수 있습니다
-  for (const [i, p] of all.entries()) {
-    pmsg(all.length > 1 ? `사진을 보내는 중입니다 (${i + 1} / ${all.length}). 화면을 닫지 말아 주세요.` : '사진을 보내는 중입니다. 잠시만 기다려 주세요.', true);
+  // 첫 장을 보낸 뒤 나머지는 3장씩 동시에 보냅니다. 실패한 사진만 목록에 남아 다시 보낼 수 있습니다
+  let tried = 0;
+  const show = () => pmsg(all.length > 1 ? `사진을 보내는 중입니다 (${tried} / ${all.length}장 완료). 화면을 닫지 말아 주세요.` : '사진을 보내는 중입니다. 잠시만 기다려 주세요.', true);
+  const one = async p => {
     try {
       const data = await b64(await photoBlob(p));
       const r = await (await fetch(CONFIG.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'photo', name, grad, data }) })).json();
       if (!r.ok || r.saved !== 'photo') throw new Error('save');
       done++; drop_(p); drawPicks();
     } catch {}
-  }
+    tried++; show();
+  };
+  show();
+  const queue = [...all]; await one(queue.shift());
+  await Promise.all([1, 2, 3].map(async () => { while (queue.length) await one(queue.shift()); }));
   sending = false; btn.disabled = false; $('p_file').disabled = false; drawPicks();
   if (!picks.length) { e.target.reset(); pmsg(`${name}님, 사진 ${done}장을 잘 받았습니다. 감사합니다!`, true); }
   else pmsg((done ? `${done}장은 잘 받았고, ` : '') + `${picks.length}장은 보내지 못했습니다. 남은 사진을 다시 보내 주세요.`);
