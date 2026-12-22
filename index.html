@@ -34,7 +34,7 @@ section~section::before{content:"";position:absolute;top:0;left:50%;width:min(10
 <script>
 /* 새 버전이 올라오면 저장된 옛 화면 대신 자동으로 새로 불러옵니다. 수정할 때 아래 값과 version.txt를 같이 바꿉니다. */
 {
-  const VER = '20261222g';
+  const VER = '20261222h';
   fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
     t = t.trim();
     if (/^[0-9a-z]{6,20}$/.test(t) && t !== VER && new URLSearchParams(location.search).get('v') !== t) location.replace(location.pathname + '?v=' + t + location.hash);
@@ -158,7 +158,7 @@ section~section::before{content:"";position:absolute;top:0;left:50%;width:min(10
   <p class="eyebrow rv">초대의 글</p>
   <h2 class="rv">감사의 마음을 모아<br>자리를 마련했습니다</h2>
   <p class="copy ln2 rv"><span>오랜 시간 연구실을 이끌며 제자들의 길을 밝혀 주신</span><span>최혁렬 교수님께서 은퇴를 맞이하십니다.</span></p>
-  <p class="copy ln2 rv"><span>교수님께 배운 것은 로봇만이 아니었습니다.</span><span>문제를 끝까지 붙드는 태도와 스스로 답을 찾는 힘은</span><span>지금도 저희 삶의 태도에 자리 잡고 있습니다.</span></p>
+  <p class="copy ln2 rv"><span>교수님께 배운 것은 로봇만이 아니었습니다.</span><span>문제를 끝까지 붙드는 태도와 스스로 답을 찾는 힘은</span><span>지금도 저희 삶에 자리 잡고 있습니다.</span></p>
   <p class="copy ln2 rv"><span>그 감사한 마음을 전하고,</span><span>교수님의 새로운 시작을 함께 응원하고자 합니다.</span><span>오랜만에 반가운 얼굴들도 만나실 수 있는 자리이니,</span><span>바쁘시더라도 꼭 오셔서 함께해 주세요.</span></p>
   <dl class="info rv">
     <div><dt>일시</dt><dd>2027년 1월 16일 토요일<small>오후 5시 – 9시</small></dd></div>
