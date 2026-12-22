@@ -108,7 +108,7 @@ section{padding:88px 0 0}
 .thumbs button img{width:100%;height:100%;object-fit:cover;display:block}
 .thumbs button[aria-current=true]{border-color:var(--ink);opacity:1}
 .tabs button:focus-visible,.thumbs button:focus-visible,.arrows button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-@media(max-width:600px){.gal,.thumbs{margin-inline:-14px!important}}
+@media(max-width:600px){.gal,.thumbs{margin-inline:-14px!important}.tabs{margin-inline:-14px;gap:5px}.tabs button{padding:0 11px;letter-spacing:-.03em}}
 </style>
 <section id="photos"><div class="wrap">
   <p class="eyebrow rv">기억 속의 교수님</p>
@@ -372,8 +372,9 @@ $('noteForm').addEventListener('submit', async e => {
 {
   /* ===== 사진 목록: assets/photos/이름.jpg, 미리보기는 assets/photos/t/이름.jpg ===== */
   const GALLERY = [
-    { name: '교수님과 제자들', photos: ['a01', 'a02', 'a06', 'a07', 'a09', 'a10', 'a12', 'a14', 'a15', 'a16', 'a17', 'a18', 'a19', 'a20', 'a21', 'a22', 'a23', 'a24', 'a25'] },
-    { name: '연구실 Daily report', photos: [] }
+    { name: '교수님과 제자들', photos: ['a01', 'a02', 'a06', 'a07', 'a09', 'a10', 'a12', 'a14', 'a15', 'a16', 'a17', 'a18', 'a19', 'a20', 'a21', 'a22', 'a23', 'a24', 'a25', 'a26', 'a27', 'a28', 'a29', 'a30'] },
+    { name: '연구실 Daily report', photos: [] },
+    { name: '휴식 시간', photos: [] }
   ];
   /* ================================================================ */
   const $ = id => document.getElementById(id);
