@@ -34,7 +34,7 @@ section~section::before{content:"";position:absolute;top:0;left:50%;width:min(10
 <script>
 /* 새 버전이 올라오면 저장된 옛 화면 대신 자동으로 새로 불러옵니다. 수정할 때 아래 값과 version.txt를 같이 바꿉니다. */
 {
-  const VER = '20261222p';
+  const VER = '20261222q';
   fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
     t = t.trim();
     if (/^[0-9a-z]{6,20}$/.test(t) && t !== VER && new URLSearchParams(location.search).get('v') !== t) location.replace(location.pathname + '?v=' + t + location.hash);
@@ -330,7 +330,7 @@ footer{margin-top:110px;padding:44px 24px 40px;border-top:1px solid var(--line);
 .host{font-size:13px;color:var(--sub);margin:30px 0 0}
 </style>
 <footer>
-  <p class="copy" style="font-weight:700;margin-bottom:34px">교수님, 그동안 감사했습니다.<br>교수님의 다음 걸음을 늘 응원하겠습니다.</p>
+  <p class="copy" style="font-weight:700;margin-bottom:34px">교수님의 가르침, 오래 간직하겠습니다.<br>앞으로의 길에도 늘 함께하겠습니다.</p>
   <p class="end"><span class="serif">The Next</span> <span class="red">CHOI</span>ce</p>
   <div class="logos">
     <img class="s" src="assets/logo-skku.png?v=3" alt="성균관대학교">
