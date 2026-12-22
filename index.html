@@ -34,7 +34,7 @@ section~section::before{content:"";position:absolute;top:0;left:50%;width:min(10
 <script>
 /* 새 버전이 올라오면 저장된 옛 화면 대신 자동으로 새로 불러옵니다. 수정할 때 아래 값과 version.txt를 같이 바꿉니다. */
 {
-  const VER = '20261222e';
+  const VER = '20261222f';
   fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
     t = t.trim();
     if (/^[0-9a-z]{6,20}$/.test(t) && t !== VER && new URLSearchParams(location.search).get('v') !== t) location.replace(location.pathname + '?v=' + t + location.hash);
@@ -93,7 +93,7 @@ section~section::before{content:"";position:absolute;top:0;left:50%;width:min(10
 </style>
 <section id="intro"><div class="wrap">
   <p class="big rv">한 사람의 선택이<br>많은 제자들의 길이 되었습니다</p>
-  <p class="copy rv">‘The Next CHOIce’에는 두 가지 뜻을 담았습니다. 하나는 교수님께서 맞이하실 <b>새로운 선택</b>, 또 하나는 그 뒤를 이어갈 <b>제자들</b>입니다.</p>
+  <p class="copy rv">‘The Next CHOIce’에는 두 가지 뜻을 담았습니다. 하나는 교수님의 <b>새로운 선택</b>, 또 하나는 그 뒤를 이어갈 <b>제자들</b>입니다.</p>
   <p class="copy rv">은퇴는 마침표가 아니라, 교수님과 제자들이 함께 여는 다음 장이라고 믿습니다.</p>
 </div></section>
 
@@ -127,9 +127,9 @@ section~section::before{content:"";position:absolute;top:0;left:50%;width:min(10
 @media(max-width:600px){.track{border-radius:0}.track figure{aspect-ratio:6/5}.thumbs{padding-inline:12px}.tabs{margin-inline:-14px;gap:5px}.tabs button{padding:0 11px;letter-spacing:-.03em}}
 </style>
 <section id="photos"><div class="wrap">
-  <p class="eyebrow rv">기억 속의 교수님</p>
+  <p class="eyebrow rv">사진으로 돌아보는 시간</p>
   <h2 class="rv">함께한 순간들</h2>
-  <p class="lead rv">연구실에서, 학회장에서, 그리고 평범한 하루 속에서.<br>교수님과 함께한 시간을 모았습니다.</p>
+  <p class="lead rv">연구실에서, 학회에서, 그리고 평범한 하루 속에서.<br>교수님과 함께한 시간을 모았습니다.</p>
   <div class="tabs rv" id="tabs" role="tablist"></div>
   <div class="gal rv" id="gal">
     <div class="track" id="track" tabindex="0" aria-label="사진"></div>
@@ -157,7 +157,7 @@ section~section::before{content:"";position:absolute;top:0;left:50%;width:min(10
   <h2 class="rv">감사의 마음을 모아<br>자리를 마련했습니다</h2>
   <p class="copy rv">오랜 시간 연구실을 이끌며 제자들의 길을 밝혀 주신 최혁렬 교수님께서 은퇴를 맞이하십니다.</p>
   <p class="copy rv">교수님께 배운 것은 로봇만이 아니었습니다. 문제를 끝까지 붙드는 태도와 스스로 답을 찾는 힘은 지금도 저희 각자의 자리에 남아 있습니다.</p>
-  <p class="copy rv">그 감사한 마음을 전하고, 교수님의 새로운 시작을 함께 응원하고자 합니다. 오랜만에 반가운 얼굴들도 만나실 수 있도록 자리를 마련했으니, 바쁘시더라도 꼭 오셔서 함께해 주세요.</p>
+  <p class="copy rv">그 감사한 마음을 전하고, 교수님의 새로운 시작을 함께 응원하고자 합니다. 오랜만에 반가운 얼굴들도 만나실 수 있는 자리이니, 바쁘시더라도 꼭 오셔서 함께해 주세요.</p>
   <dl class="info rv">
     <div><dt>일시</dt><dd>2027년 1월 16일 토요일<small>오후 5시 – 9시</small></dd></div>
     <div><dt>장소</dt><dd>호텔 삼정<small>서울 강남구 봉은사로 150</small></dd></div>
@@ -242,7 +242,7 @@ legend{font-size:15px;font-weight:600;padding:0;margin-bottom:7px}
   <p class="lead rv">준비를 위해 <b style="color:var(--ink)">1월 9일(토)</b>까지 알려 주세요.<br>아직 일정이 확실하지 않으시면 ‘미정’으로 남겨 주셔도 괜찮습니다.</p>
   <form id="rsvpForm" novalidate>
     <label>성함<input id="r_name" name="name" required autocomplete="name"></label>
-    <label>졸업 구분·연도 <span class="opt">예: 박사 2026 / 석사 2015</span><input id="r_grad" name="grad"></label>
+    <label>졸업 구분·연도 <span class="opt">예: 박사 2026 / 석사 2015 / 재학 중</span><input id="r_grad" name="grad"></label>
     <fieldset>
       <legend>참석 여부</legend>
       <div class="seg">
@@ -280,7 +280,7 @@ legend{font-size:15px;font-weight:600;padding:0;margin-bottom:7px}
     <button class="btn primary" type="submit">남기기</button>
     <p class="msg" id="noteMsg" role="status"></p>
   </form>
-  <div class="board-h"><h3>남겨진 마음들</h3><span id="count"></span></div>
+  <div class="board-h"><h3>함께 전하는 마음들</h3><span id="count"></span></div>
   <div class="board" id="board"></div>
   <p class="sample" id="sampleNote" hidden>위 글은 화면 확인용 예시입니다.</p>
 </div></section>
@@ -339,7 +339,7 @@ $('rsvpForm').addEventListener('submit', async e => {
   const m = $('rsvpMsg');
   const v = { name: $('r_name').value.trim(), grad: $('r_grad').value.trim(),
     attend: document.querySelector('input[name=attend]:checked').value,
-    with: $('r_with').value, phone: $('r_phone').value.trim() };
+    with: $('r_with').value, phone: $('r_phone').value.trim().replace(/^(01\d)[-. ]?(\d{3,4})[-. ]?(\d{4})$/, '$1-$2-$3') };
   if (!v.name) { m.textContent = '성함을 입력해 주세요.'; return; }
   const btn = e.target.querySelector('button[type=submit]'); btn.disabled = true; m.textContent = '보내는 중…';
   try {
@@ -389,7 +389,7 @@ $('noteForm').addEventListener('submit', async e => {
   /* ===== 사진 목록: assets/photos/이름.jpg, 미리보기는 assets/photos/t/이름.jpg ===== */
   const GALLERY = [
     { name: '교수님과 제자들', photos: ['a01', 'a02', 'a06', 'a07', 'a09', 'a10', 'a12', 'a14', 'a15', 'a16', 'a17', 'a18', 'a19', 'a20', 'a21', 'a22', 'a23', 'a24', 'a25', 'a26', 'a27', 'a28', 'a29', 'a31'] },
-    { name: '연구실 Daily report', photos: ['d01', 'd02', 'd03', 'd04', 'd05', 'd06', 'd07', 'd08', 'd09', 'd10', 'd11', 'd12', 'd13', 'd14', 'd15', 'd16', 'd17', 'd18', 'd19', 'd20', 'd21', 'd22', 'd23', 'd24', 'd25', 'd26', 'd27', 'd28', 'd29', 'd30', 'd31', 'd32'] },
+    { name: '연구실 Daily report', photos: ['d01', 'd02', 'd03', 'd04', 'd05', 'd06', 'd07', 'd08', 'd09', 'd10', 'd11', 'd12', 'd13', 'd14', 'd15', 'd16', 'd17', 'd18', 'd19', 'd20', 'd22', 'd23', 'd24', 'd25', 'd26', 'd27', 'd28', 'd29', 'd30', 'd31', 'd32'] },
     { name: '휴식 시간', photos: ['r01', 'r02', 'r03', 'r04', 'a30', 'r06', 'r07', 'r08', 'r09', 'r10', 'r11', 'r12', 'r13', 'r14.mp4', 'r15'] }
   ];
   /* ================================================================ */
