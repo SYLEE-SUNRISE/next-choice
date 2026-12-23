@@ -34,7 +34,7 @@ section~section::before{content:"";position:absolute;top:0;left:50%;width:min(10
 <script>
 /* 새 버전이 올라오면 저장된 옛 화면 대신 자동으로 새로 불러옵니다. 수정할 때 아래 값과 version.txt를 같이 바꿉니다. */
 {
-  const VER = '20261224b';
+  const VER = '20261224c';
   fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
     t = t.trim();
     if (/^[0-9a-z]{6,20}$/.test(t) && t !== VER && new URLSearchParams(location.search).get('v') !== t) location.replace(location.pathname + '?v=' + t + location.hash);
@@ -608,9 +608,9 @@ $('noteForm').addEventListener('submit', async e => {
 {
   /* ===== 사진 목록: assets/photos/이름.jpg, 미리보기는 assets/photos/t/이름.jpg ===== */
   const GALLERY = [
-    { name: '교수님과 제자들', photos: ['a01', 'a02', 'a06', 'a09', 'a10', 'a12', 'a14', 'a15', 'a16', 'a17', 'a18', 'a19', 'a20', 'a21', 'a22', 'a23', 'a24', 'a25', 'a26', 'a27', 'a28', 'a29', 'a31', 'a32', 'a33', 'a34', 'a35', 'a36', 'a37'] },
-    { name: '연구실 Daily report', photos: ['d01', 'd02', 'd03', 'd04', 'd05', 'd06', 'd07', 'd08', 'd09', 'd10', 'd11', 'd12', 'd13', 'd14', 'd15', 'd16', 'd17', 'd18', 'd19', 'd20', 'd22', 'd23', 'd24', 'd25', 'd27', 'd28', 'd29', 'd30', 'd31', 'd32', 'd33'] },
-    { name: '휴식 시간', photos: ['r01', 'r02', 'r03', 'r04', 'a30', 'r06', 'r07', 'r08', 'r09', 'r10', 'r11', 'r12', 'r13', 'r14.mp4', 'r15', 'r16', 'r17'] }
+    { name: '교수님과 제자들', photos: ['a37', 'a14', 'a34', 'a09', 'a26', 'a24', 'a01', 'a21', 'a33', 'a02', 'a27', 'a35', 'a15', 'a19', 'a36', 'a10', 'a23', 'a12', 'a32', 'a17', 'a06', 'a31', 'a20', 'a25', 'a29', 'a22', 'a18', 'a16', 'a28'] },
+    { name: '연구실 Daily report', photos: ['d33', 'd25', 'd09', 'd13', 'd04', 'd18', 'd24', 'd02', 'd28', 'd10', 'd22', 'd17', 'd06', 'd30', 'd07', 'd20', 'd01', 'd32', 'd14', 'd11', 'd27', 'd03', 'd19', 'd05', 'd12', 'd31', 'd16', 'd08', 'd23', 'd29', 'd15'] },
+    { name: '휴식 시간', photos: ['a30', 'r16', 'r02', 'r11', 'r06', 'r04', 'r14.mp4', 'r12', 'r07', 'r01', 'r17', 'r15', 'r13', 'r08', 'r03', 'r10', 'r09'] }
   ];
   /* ================================================================ */
   const $ = id => document.getElementById(id);
