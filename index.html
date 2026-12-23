@@ -34,7 +34,7 @@ section~section::before{content:"";position:absolute;top:0;left:50%;width:min(10
 <script>
 /* 새 버전이 올라오면 저장된 옛 화면 대신 자동으로 새로 불러옵니다. 수정할 때 아래 값과 version.txt를 같이 바꿉니다. */
 {
-  const VER = '20261223a';
+  const VER = '20261223b';
   fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
     t = t.trim();
     if (/^[0-9a-z]{6,20}$/.test(t) && t !== VER && new URLSearchParams(location.search).get('v') !== t) location.replace(location.pathname + '?v=' + t + location.hash);
@@ -324,7 +324,7 @@ legend{font-size:15px;font-weight:600;padding:0;margin-bottom:7px}
 <section id="idphoto"><div class="wrap">
   <p class="eyebrow">사진 모으기</p>
   <h2>졸업생 증명사진과<br>추억사진을 받고 있습니다</h2>
-  <p class="lead">증명사진과 교수님과의 추억이 담긴 사진을 함께 보내 주세요.<br>보내 주신 사진은 행사 준비에만 사용됩니다.</p>
+  <p class="lead">증명사진과 교수님과의 추억이 담긴 사진을 함께 보내 주세요.<br>추억사진은 이 초대장에 매일 업데이트되고,<br>증명사진은 행사 준비에만 사용됩니다.</p>
   <form id="photoForm" novalidate>
     <label>이름<input id="p_name" name="name" required autocomplete="name"></label>
     <label>졸업 구분, 연도 <span class="opt">예: 박사 2026 / 석사 2015</span><input id="p_grad" name="grad"></label>
