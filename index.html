@@ -34,7 +34,7 @@ section~section::before{content:"";position:absolute;top:0;left:50%;width:min(10
 <script>
 /* 새 버전이 올라오면 저장된 옛 화면 대신 자동으로 새로 불러옵니다. 수정할 때 아래 값과 version.txt를 같이 바꿉니다. */
 {
-  const VER = '20261223b';
+  const VER = '20261223c';
   fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
     t = t.trim();
     if (/^[0-9a-z]{6,20}$/.test(t) && t !== VER && new URLSearchParams(location.search).get('v') !== t) location.replace(location.pathname + '?v=' + t + location.hash);
@@ -324,7 +324,7 @@ legend{font-size:15px;font-weight:600;padding:0;margin-bottom:7px}
 <section id="idphoto"><div class="wrap">
   <p class="eyebrow">사진 모으기</p>
   <h2>졸업생 증명사진과<br>추억사진을 받고 있습니다</h2>
-  <p class="lead">증명사진과 교수님과의 추억이 담긴 사진을 함께 보내 주세요.<br>추억사진은 이 초대장에 매일 업데이트되고,<br>증명사진은 행사 준비에만 사용됩니다.</p>
+  <p class="lead">증명사진과 교수님과의 추억이 담긴 사진을 함께 보내 주세요.<br>추억사진은 초대장에 매일 업데이트되고,<br>증명사진은 행사 준비에만 사용됩니다.</p>
   <form id="photoForm" novalidate>
     <label>이름<input id="p_name" name="name" required autocomplete="name"></label>
     <label>졸업 구분, 연도 <span class="opt">예: 박사 2026 / 석사 2015</span><input id="p_grad" name="grad"></label>
@@ -453,11 +453,14 @@ function fitNotes() {
   moveState();
 }
 function moveState() {
-  const bd = $('board'), max = bd.scrollWidth - bd.clientWidth;
-  const w = bd.clientWidth + 14; $('nPage').textContent = `${Math.round(bd.scrollLeft / w) + 1} / ${Math.max(1, Math.ceil(shown.length / 3))}`;
-  $('noteMv').hidden = shown.length < 4; $('nPrev').disabled = bd.scrollLeft < 4; $('nNext').disabled = bd.scrollLeft > max - 4;
+  const bd = $('board'), w = bd.clientWidth + 14; $('nPage').textContent = `${Math.round(bd.scrollLeft / w) + 1} / ${Math.max(1, Math.ceil(shown.length / 3))}`;
+  $('noteMv').hidden = shown.length < 4;
 }
-const moveNotes = d => { const bd = $('board'), w = bd.clientWidth + 14; bd.scrollTo({ left: (Math.round(bd.scrollLeft / w) + d) * w, behavior: 'smooth' }); };
+// 마지막 다음은 처음으로, 처음 이전은 마지막으로 이어집니다
+const moveNotes = d => {
+  const bd = $('board'), w = bd.clientWidth + 14, n = Math.max(1, Math.ceil(shown.length / 3)), to = Math.round(bd.scrollLeft / w) + d, at = (to + n) % n;
+  bd.scrollTo({ left: at * w, behavior: at === to ? 'smooth' : 'instant' });
+};
 // 네 개부터 5초마다 자동으로 넘어갑니다. 화면에 보일 때만 움직이고, 만지거나 읽는 중이면 멈춥니다
 let nTimer, nSeen = false, nHold = false;
 function autoNotes() {
@@ -465,7 +468,7 @@ function autoNotes() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   nTimer = setInterval(() => {
     if (shown.length < 4 || !nSeen || nHold || document.hidden || $('noteBox').open) return;
-    if ($('nNext').disabled) $('board').scrollTo({ left: 0, behavior: 'smooth' }); else moveNotes(1);
+    moveNotes(1);
   }, 5000);
 }
 $('nPrev').addEventListener('click', () => { moveNotes(-1); autoNotes(); });
