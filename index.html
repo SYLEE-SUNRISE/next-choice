@@ -34,7 +34,7 @@ section~section::before{content:"";position:absolute;top:0;left:50%;width:min(10
 <script>
 /* 새 버전이 올라오면 저장된 옛 화면 대신 자동으로 새로 불러옵니다. 수정할 때 아래 값과 version.txt를 같이 바꿉니다. */
 {
-  const VER = '20261224c';
+  const VER = '20261224d';
   fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
     t = t.trim();
     if (/^[0-9a-z]{6,20}$/.test(t) && t !== VER && new URLSearchParams(location.search).get('v') !== t) location.replace(location.pathname + '?v=' + t + location.hash);
@@ -244,7 +244,7 @@ legend{font-size:15px;font-weight:600;padding:0;margin-bottom:7px}
   <p class="lead rv">준비를 위해 <b style="color:var(--ink)">1월 9일(토)</b>까지 알려 주세요.<br>아직 일정이 확실하지 않으시면 ‘미정’으로 남겨 주셔도 괜찮습니다.</p>
   <form id="rsvpForm" novalidate>
     <label>성함<input id="r_name" name="name" required autocomplete="name"></label>
-    <label>졸업 구분, 연도 <span class="opt">예: 박사 2026 / 석사 2015 / 재학 중</span><input id="r_grad" name="grad"></label>
+    <label>졸업 구분, 연도 <span class="opt">예: 박사 2026 / 석사 2015 / 재학 중 / 지인</span><input id="r_grad" name="grad"></label>
     <fieldset>
       <legend>참석 여부</legend>
       <div class="seg">
@@ -327,7 +327,7 @@ legend{font-size:15px;font-weight:600;padding:0;margin-bottom:7px}
   <p class="lead">증명사진과 교수님과의 추억이 담긴 사진을 함께 보내 주세요.<br>보내주신 추억사진은 초대장에 매일 업데이트되고,<br>증명사진은 행사 준비에만 사용됩니다.</p>
   <form id="photoForm" novalidate>
     <label>이름<input id="p_name" name="name" required autocomplete="name"></label>
-    <label>졸업 구분, 연도 <span class="opt">예: 박사 2026 / 석사 2015</span><input id="p_grad" name="grad"></label>
+    <label>졸업 구분, 연도 <span class="opt">예: 박사 2026 / 석사 2015 / 재학 중 / 지인</span><input id="p_grad" name="grad"></label>
     <div class="fld"><span id="p_lab">사진</span>
       <label class="drop" id="drop"><input type="file" id="p_file" accept="image/jpeg,image/png" multiple aria-labelledby="p_lab p_hint"><span id="p_hint">눌러서 사진 고르기</span><small id="p_sub">여러 장을 한 번에 고를 수 있습니다 (JPG, PNG)</small></label>
       <div class="picks" id="picks"></div>
@@ -608,9 +608,9 @@ $('noteForm').addEventListener('submit', async e => {
 {
   /* ===== 사진 목록: assets/photos/이름.jpg, 미리보기는 assets/photos/t/이름.jpg ===== */
   const GALLERY = [
-    { name: '교수님과 제자들', photos: ['a37', 'a14', 'a34', 'a09', 'a26', 'a24', 'a01', 'a21', 'a33', 'a02', 'a27', 'a35', 'a15', 'a19', 'a36', 'a10', 'a23', 'a12', 'a32', 'a17', 'a06', 'a31', 'a20', 'a25', 'a29', 'a22', 'a18', 'a16', 'a28'] },
-    { name: '연구실 Daily report', photos: ['d33', 'd25', 'd09', 'd13', 'd04', 'd18', 'd24', 'd02', 'd28', 'd10', 'd22', 'd17', 'd06', 'd30', 'd07', 'd20', 'd01', 'd32', 'd14', 'd11', 'd27', 'd03', 'd19', 'd05', 'd12', 'd31', 'd16', 'd08', 'd23', 'd29', 'd15'] },
-    { name: '휴식 시간', photos: ['a30', 'r16', 'r02', 'r11', 'r06', 'r04', 'r14.mp4', 'r12', 'r07', 'r01', 'r17', 'r15', 'r13', 'r08', 'r03', 'r10', 'r09'] }
+    { name: '교수님과 제자들', photos: ['a01', 'a37', 'a02', 'a06', 'a26', 'a27', 'a28', 'a29', 'a09', 'a10', 'a12', 'a14', 'a15', 'a16', 'a17', 'a32', 'a35', 'a18', 'a19', 'a20', 'a21', 'a22', 'a23', 'a34', 'a36', 'a33', 'a24', 'a31', 'a25'] },
+    { name: '연구실 Daily report', photos: ['d01', 'd33', 'd02', 'd03', 'd04', 'd05', 'd06', 'd07', 'd08', 'd09', 'd10', 'd11', 'd12', 'd13', 'd14', 'd15', 'd16', 'd17', 'd18', 'd19', 'd20', 'd22', 'd23', 'd24', 'd25', 'd27', 'd28', 'd29', 'd30', 'd31', 'd32'] },
+    { name: '휴식 시간', photos: ['r16', 'r17', 'r01', 'r02', 'r03', 'r04', 'a30', 'r06', 'r07', 'r09', 'r10', 'r08', 'r11', 'r12', 'r13', 'r14.mp4', 'r15'] }
   ];
   /* ================================================================ */
   const $ = id => document.getElementById(id);
