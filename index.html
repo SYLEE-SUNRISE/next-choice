@@ -34,7 +34,7 @@ section~section::before{content:"";position:absolute;top:0;left:50%;width:min(10
 <script>
 /* 새 버전이 올라오면 저장된 옛 화면 대신 자동으로 새로 불러옵니다. 수정할 때 아래 값과 version.txt를 같이 바꿉니다. */
 {
-  const VER = '20261224a';
+  const VER = '20261224b';
   fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
     t = t.trim();
     if (/^[0-9a-z]{6,20}$/.test(t) && t !== VER && new URLSearchParams(location.search).get('v') !== t) location.replace(location.pathname + '?v=' + t + location.hash);
